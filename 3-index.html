@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Wassim Daily Practice</title>
+<style>
+/* Layout idea: one reading column. Each day is drawn as a small production schedule: 7 operations, 20 minutes. */
+:root{--ink:#10202E;--paper:#EEF2F1;--card:#FFFFFF;--line:#C9D3D5;--muted:#445561;--plan:#0A5C6B;--plan-soft:#DCEDEF;--signal:#A8400A;--signal-soft:#FBE9DD;--good:#17663E;--good-soft:#DDF1E5;--bad:#A3231A;--bad-soft:#FADFDC;--sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:var(--plan)}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:8px 12px;z-index:20}
+.skip:focus{left:8px;top:8px}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+.top{background:var(--ink);color:#fff;padding:22px 0 20px}
+.top .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#A9C9CF;margin:0 0 6px}
+.top h1{font-size:30px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+.goal{margin:0;max-width:62ch;color:#E4ECEE}
+.goal b{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#F3B58E;display:block;margin-bottom:2px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:13px;color:#C7D6DA}
+.bar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-top:8px;padding-bottom:8px}
+.bar strong{font-size:15px}
+.bar .count{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.ops{display:flex;gap:3px;flex:1 1 260px;min-width:220px;margin:0;padding:0;list-style:none}
+.ops li{min-width:0}
+.ops a{display:block;height:26px;border:1px solid var(--plan);background:var(--card);color:var(--plan);font-family:var(--mono);font-size:12px;line-height:24px;text-align:center;text-decoration:none;border-radius:3px}
+.ops a.done{background:var(--plan);color:#fff}
+main{padding:22px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.stat b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lane{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:0 0 6px;padding:0;list-style:none}
+.lane li{height:34px;border:1px solid var(--line);background:var(--card);border-radius:3px;font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.lane li.done{background:var(--plan);border-color:var(--plan);color:#fff}
+.lane li.now{border:2px solid var(--signal);color:var(--signal);font-weight:700}
+.lane-key{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 22px}
+.day-h{border-left:6px solid var(--signal);padding:2px 0 2px 14px;margin:0 0 14px}
+.day-h .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);margin:0}
+.day-h h2{font-size:26px;line-height:1.2;margin:2px 0 6px;text-wrap:balance}
+.day-h p{margin:0;max-width:65ch}
+.why{background:var(--signal-soft);border-radius:6px;padding:12px 14px;margin:0 0 16px;max-width:none}
+.why b{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);display:block}
+.note{background:var(--plan-soft);border-radius:6px;padding:10px 14px;margin:0 0 16px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 14px;scroll-margin-top:60px}
+.sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.sec-h .num{font-family:var(--mono);font-size:13px;color:#fff;background:var(--plan);border-radius:3px;padding:1px 7px}
+.sec-h h3{font-size:20px;margin:0;flex:1 1 auto}
+.sec-h .mins{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.ins{margin:0 0 8px;max-width:65ch}
+.synth{font-family:var(--mono);font-size:12px;color:var(--signal);margin:0 0 10px}
+details{margin:0 0 10px}
+summary{cursor:pointer;color:var(--plan);font-weight:600;padding:4px 0}
+details.fr{border-left:3px solid var(--line);padding-left:10px}
+details.fr p,details.fr ol{margin:4px 0;color:var(--muted)}
+.btn{font:inherit;font-weight:600;border:1px solid var(--plan);background:var(--plan);color:#fff;border-radius:6px;padding:9px 14px;min-height:44px;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--plan)}
+.btn.sm{padding:6px 12px;min-height:38px;font-size:15px}
+.btn.warn{border-color:var(--bad);background:var(--card);color:var(--bad)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.phr,.lines,.dict{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:10px}
+.phr li,.lines li,.dict li{border-top:1px solid var(--line);padding-top:10px}
+.en{display:block;font-size:18px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}
+.tick{display:inline-flex;align-items:center;gap:6px;font-size:15px;min-height:38px}
+.tick input{width:20px;height:20px;accent-color:var(--plan)}
+.rec{border:1px solid var(--plan);border-radius:6px;padding:10px 12px;margin:0 0 12px;background:var(--plan-soft)}
+.rec b{display:block}
+.rec small{font-family:var(--mono);font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+.who{font-family:var(--mono);font-size:12px;color:var(--muted);display:block}
+.qw{border-top:1px solid var(--line);padding:12px 0 4px}
+fieldset.q{border:0;margin:0;padding:0;min-width:0}
+fieldset.q legend{font-weight:600;padding:0;margin-bottom:8px}
+.pairhead{font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:6px}
+.pairhead b{color:var(--ink);font-size:15px}
+.pairhead .btn{font-family:var(--sans)}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:10px 12px;min-height:44px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--plan)}
+.opt.ok{border-color:var(--good);background:var(--good-soft);color:var(--ink);font-weight:600}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.fb{margin:8px 0 4px;padding:8px 10px;border-radius:6px}
+.fb.good{background:var(--good-soft);color:var(--good)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.fb strong{color:var(--ink)}
+.back{font-family:var(--mono);font-size:12px;color:var(--signal);display:block;margin-bottom:6px}
+input[type=text],textarea{font:inherit;width:100%;border:1px solid var(--muted);border-radius:6px;padding:10px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+label.lab{display:block;font-weight:600;margin:10px 0 4px}
+.miss{background:var(--bad-soft);border-radius:3px;padding:0 3px;text-decoration:underline}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:2px solid var(--ink);margin-top:14px;padding-top:12px}
+.rate span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+.checks{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}
+.finish{background:var(--ink);color:#fff;border-radius:8px;padding:16px;margin:0 0 22px}
+.finish h3{margin:0 0 6px;font-size:20px}
+.finish p{margin:0 0 10px;color:#E4ECEE}
+.finish .btn{border-color:#fff}
+.finish .btn.alt{background:transparent;color:#fff}
+.finish textarea{margin-top:8px;font-family:var(--mono);font-size:13px;min-height:150px}
+.finish a{color:#F3B58E}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.status{font-family:var(--mono);font-size:13px;min-height:1.4em;color:#F3B58E}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 16px;margin:0 0 10px}
+.panel>summary{font-size:18px;color:var(--ink);padding:10px 0}
+.panel ol,.panel ul{padding-left:20px;margin:6px 0 12px}
+.panel li{margin-bottom:6px}
+.bank{list-style:none!important;padding:0!important}
+.bank li{border-top:1px solid var(--line);padding:10px 0}
+.bank .t{font-weight:700}
+.bank small{display:block;color:var(--muted)}
+.chip{font-family:var(--mono);font-size:11px;border-radius:3px;padding:1px 6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.g{border-color:var(--good);color:var(--good);background:var(--good-soft)}
+.chip.s{border-color:var(--signal);color:var(--signal);background:var(--signal-soft)}
+footer{padding:14px 0 40px;color:var(--muted);font-size:14px}
+@media (max-width:520px){body{font-size:16px}.top h1{font-size:25px}.lane{grid-template-columns:repeat(6,minmax(0,1fr))}.stat b{font-size:20px}.day-h h2{font-size:22px}}
+@media print{.bar,.noprint,.btn,.skip{display:none!important}body{background:#fff;font-size:12pt}.top{background:#fff;color:#000;padding:0 0 8px}.top .eyebrow,.goal,.goal b,.meta{color:#000}.sec,.panel,.stat{break-inside:avoid;border-color:#888}.finish{background:#fff;color:#000;border:1px solid #888}.finish p{color:#000}a{color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#today">Skip to today's practice</a>
+<header class="top">
+<div class="wrap">
+<p class="eyebrow">Fluency Blocks · Daily practice · Version 2 of your cahier</p>
+<h1 id="hello">Wassim, 20 minutes a day</h1>
+<p class="goal"><b>Your goal</b><span id="goal"></span></p>
+<ul class="meta" id="meta"></ul>
+</div>
+</header>
+<div class="bar noprint" id="bar"></div>
+<main class="wrap" id="app">
+<noscript><p>This page needs JavaScript. Please open it in Chrome, Edge or Safari.</p></noscript>
+<section aria-label="Your progress" id="progress"></section>
+<div id="today"></div>
+<div id="finish"></div>
+<div id="panels"></div>
+</main>
+<footer class="wrap" id="foot"></footer>
+<script>
+/* =====================================================================
+   WASSIM · DATA BLOCK  (Stephen: edit here, nothing else)
+   ---------------------------------------------------------------------
+   How to update this living document:
+   1. Profile: change DATA.profile. The header reads it.
+   2. New day: copy one object in DATA.days, give it the next number.
+   3. New mistake: add it to DATA.mistakes, then put its id in a day.
+   4. Every change: add one line to DATA.version.changes with the date.
+   Rules of the data:
+   - In every "opts" list the FIRST option is the correct one.
+     The page shuffles the options on screen.
+   - "line" numbers = speaker turns counted from the top of the
+     British Council transcript. Business news = item and sentence.
+   - No time ranges and no mp3 links exist. Do not invent any.
+   ===================================================================== */
+const DATA = {
+  version: {
+    number: "2.0",
+    date: "4 Dec 2026",
+    changes: [
+      "4 Dec 2026 · v2.0 · Your class cahier of 3 Dec (Precise Words: Articles, Plurals and Client Calls) becomes a daily practice page: 12 days, 20 minutes a day.",
+      "4 Dec 2026 · Profile taken from Stephen's card of 4 Dec 2026. Level: B2 (CDL A2+, cahiers A2-B1).",
+      "4 Dec 2026 · 6 real British Council recordings linked. You play the whole recording on their page. There are no time ranges.",
+      "4 Dec 2026 · Adaptation added: repeat, extra mistake drill, or move up.",
+      "3 Dec 2026 · v1 · Class cahier, lesson of Thursday 3 December."
+    ],
+    forStephen: [
+      "Tu or vous was not recorded on the card. This page uses vous, the same as the 3 Dec cahier.",
+      "The card gives only the correct form for: was coming, has gone, vegans, protests. The wrong options in those four drills are inferred. Confirm or replace them in DATA.mistakes.",
+      "Line numbers are speaker turns counted from the top of each transcript in the source file. Check them once against the live British Council pages.",
+      "Accent target (British or American) was not recorded. The synthetic voice starts in British English to match the recordings. The learner can switch.",
+      "To be linked by Stephen: a human recording of Wassim's own phrases. Until then Sections 1 and 4 use the synthetic voice, clearly labelled."
+    ]
+  },
+  profile: {
+    name: "Wassim",
+    level: "B2 (Stephen: CDL A2+, cahiers A2-B1)",
+    goal: "Join a top consulting firm or a US tech company: better accent, precise vocabulary, clear, structured, concise delivery.",
+    weak: "Irregular pasts and tense choice in narration; precision of business phrasing.",
+    address: "vous",
+    cahier: "https://wassim-articles-and-plurals.netlify.app/",
+    teacherEmail: "stephen.b.lecercledeslangues@gmail.com"
+  },
+  recordings: {
+    call: { title: "A phone call from a customer", level: "B1", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b1/phone-call-customer" },
+    friend: { title: "Meeting an old friend", level: "B1", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b1/meeting-old-friend" },
+    mars: { title: "A student discussion", level: "B1", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b1/student-discussion" },
+    party: { title: "Office party planning", level: "B2", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b2/office-party-planning" },
+    news: { title: "Business news", level: "B2", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b2/business-news" },
+    rumours: { title: "Talking about rumours", level: "B2", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b2/talking-about-rumours" }
+  },
+  sections: [
+    { key: "s1", name: "Essential phrases", mins: 3,
+      ins: "Section 1, 3 minutes. Tap Listen, then say each phrase aloud two times. Tick it when you have said it.",
+      fr: "Section 1, 3 minutes. Touchez « Listen », écoutez, puis dites chaque phrase à voix haute deux fois. Cochez quand c'est fait. C'est une voix synthétique (celle de votre appareil), pas un enregistrement humain." },
+    { key: "s2", name: "Listening", mins: 4,
+      ins: "Section 2, 4 minutes. Open the recording in a new tab. Play the whole recording one time, without the text. Then answer the 3 questions here. Say your answer aloud before you tap.",
+      fr: "Section 2, 4 minutes. Ouvrez l'enregistrement dans un nouvel onglet. Écoutez tout l'enregistrement une fois, sans le texte. Puis répondez aux 3 questions ici. Dites votre réponse à voix haute avant de choisir." },
+    { key: "s3", name: "Echo and shadowing", mins: 4,
+      ins: "Section 3, 4 minutes. Human recording only. Play the recording again with the transcript open on the British Council page. For each line below: 1) Echo: listen, pause, repeat word for word, two times. 2) Shadow: play it again and speak at the same time as the speaker.",
+      fr: "Section 3, 4 minutes. Enregistrement humain uniquement. Relancez l'enregistrement avec la transcription ouverte sur la page du British Council. Pour chaque ligne : 1) Echo : écoutez, mettez sur pause, répétez mot pour mot, deux fois. 2) Shadowing : relancez et parlez en même temps que la personne. Le numéro de ligne est le numéro du tour de parole dans la transcription, compté depuis le haut." },
+    { key: "s4", name: "Dictation", mins: 3,
+      ins: "Section 4, 3 minutes. Tap Play, listen (3 times maximum), type the sentence, then tap Check.",
+      fr: "Section 4, 3 minutes. Voix synthétique. Touchez « Play », écoutez (3 fois maximum), écrivez la phrase, puis touchez « Check »." },
+    { key: "s5", name: "Word pairs", mins: 2,
+      ins: "Section 5, 2 minutes. Say both words aloud. Then choose the right answer.",
+      fr: "Section 5, 2 minutes. Dites les deux mots à voix haute. Puis choisissez la bonne réponse." },
+    { key: "s6", name: "My mistakes", mins: 2,
+      ins: "Section 6, 2 minutes. These come from your own mistakes, recorded by Stephen. Say the full sentence aloud, then choose.",
+      fr: "Section 6, 2 minutes. Ces exercices viennent de vos propres erreurs, notées par Stephen. Dites la phrase complète à voix haute, puis choisissez." },
+    { key: "s7", name: "Speaking", mins: 2,
+      ins: "Section 7, 2 minutes. Start the timer. Speak aloud. Then tick the self-check honestly. Writing is optional.",
+      fr: "Section 7, 2 minutes. Lancez le minuteur. Parlez à voix haute. Puis cochez l'auto-évaluation honnêtement. L'écriture est facultative." }
+  ],
+  mistakes: {
+    sped: { label: "sped up (not speeded)", note: "speed, sped, sped. Say: it sped up the planning.",
+      fr: "Verbe irrégulier : speed, sped, sped. On dit « sped up » (a accéléré), pas « speeded ».",
+      items: [
+        { q: "Last month the software ___ the planning.", opts: ["sped up", "speeded", "speed up"] },
+        { q: "We ___ the sequencing of operations, so we are on track to deliver by March.", opts: ["sped up", "speeded", "have speed up"] } ] },
+    coming: { label: "was coming", note: "Background action in a past story: was + verb-ing.",
+      fr: "Action en cours dans un récit au passé : was + verbe en -ing (« approchait », « arrivait »).",
+      items: [
+        { q: "The deadline ___ and there were a lot of changes to make.", opts: ["was coming", "was come", "is coming"] },
+        { q: "The client ___ to the factory when we ran into an issue with the data.", opts: ["was coming", "was come", "has coming"] } ] },
+    gone: { label: "has gone", note: "go, went, gone. After has or have, say gone.",
+      fr: "go, went, gone. Après has ou have : gone, jamais went.",
+      items: [
+        { q: "So far, the project ___ well.", opts: ["has gone", "has went", "is gone"] },
+        { q: "The client isn't here. He ___ to the factory.", opts: ["has gone", "has went", "has go"] } ] },
+    account: { label: "take constraints into account", note: "take + the thing + into account.",
+      fr: "« Prendre en compte » : take … into account. Jamais « in account ».",
+      items: [
+        { q: "We have to take these constraints ___.", opts: ["into account", "in account", "into count"] },
+        { q: "Which sentence is correct?", opts: ["First, it takes all the planning constraints into account.", "First, it takes in account all the planning constraints.", "First, it takes into account of all the planning constraints."] } ] },
+    easy: { label: "easy for the support team to manage", note: "easy for + who + to + verb.",
+      fr: "easy for (qui) to (verbe) : facile à gérer pour l'équipe support.",
+      items: [
+        { q: "Which sentence is correct?", opts: ["It's easy for the support team to manage.", "It's easy to manage for the team of support.", "It's easy for manage the support team."] },
+        { q: "It is easy for the support team to ___.", opts: ["manage", "managing", "managed"] } ] },
+    managed: { label: "we've managed to", note: "Result now: we've managed to + base verb.",
+      fr: "Résultat présent : we've managed to + verbe de base (nous avons réussi à).",
+      items: [
+        { q: "We ___ to handle the issue. (Result: it is solved now.)", opts: ["'ve managed", "manage", "are managed"] },
+        { q: "We've managed to ___ their factory constraints.", opts: ["handle", "handling", "handled"] } ] },
+    modelling: { label: "modelling", note: "The English word is modelling.",
+      fr: "« La modélisation » = modelling. « Modelisation » n'existe pas en anglais.",
+      items: [
+        { q: "The ___ is complicated, because the client has a lot of constraints.", opts: ["modelling", "modelisation", "modelization"] },
+        { q: "Which is correct English?", opts: ["the modelling of production", "the modelisation of production", "a model of production (for the activity)"] } ] },
+    demanding: { label: "a demanding client", note: "A client who asks a lot is a demanding client.",
+      fr: "« Exigeant » = demanding. Pas « exigent », et pas « high-maintenance » pour un client.",
+      items: [
+        { q: "A client who asks a lot is ___.", opts: ["a demanding client", "an exigent client", "a high-maintenance client"] },
+        { q: "He's a ___ client, but we're in the final stage.", opts: ["demanding", "demanded", "exigent"] } ] },
+    stage: { label: "the final stage", note: "A project has stages. The last one is the final stage.",
+      fr: "« Étape » = stage. « State » = état.",
+      items: [
+        { q: "We're at the final ___ of the project.", opts: ["stage", "state", "status"] },
+        { q: "Which is correct?", opts: ["the final stage", "the last state", "the finish state"] } ] },
+    beliefs: { label: "beliefs (not believes)", note: "Noun: one belief, two beliefs. Verb: she believes.",
+      fr: "Nom : a belief, beliefs (les croyances, les convictions). Verbe : she believes (elle croit).",
+      items: [
+        { q: "Noun, plural: one belief, two ___.", opts: ["beliefs", "believes", "beliefes"] },
+        { q: "Verb or noun? She ___ the data is wrong.", opts: ["believes", "beliefs", "belief"] } ] },
+    vegans: { label: "vegans", note: "One vegan, two vegans. Say VEE-guhnz.",
+      fr: "Pluriel avec -s : vegans. Le « e » se prononce comme dans « see ».",
+      items: [
+        { q: "Plural: one vegan, two ___.", opts: ["vegans", "vegan", "veganes"] },
+        { q: "Many ___ join the protests because of their beliefs.", opts: ["vegans", "vegan", "veganists"] } ] },
+    protests: { label: "protests", note: "Noun: a protest, protests. Stress the first part: PRO-test.",
+      fr: "« Une manifestation » (dans la rue) = a protest. Pour le nom, l'accent est sur la première syllabe.",
+      items: [
+        { q: "There were ___ in the street against the decision.", opts: ["protests", "manifestations", "protestations"] },
+        { q: "Many vegans join the ___ because of their beliefs.", opts: ["protests", "manifestations", "protestings"] } ] }
+  },
+  days: [
+    { n: 1, title: "Answer first: your software in one sentence", focus: "Answer first · the three corrections of 3 December",
+      why: "On 3 December Stephen corrected the same three points in your written work: 'it optimises', 'the final stage' and 'changes to make'. Day 1 fixes these three. The recording is the customer call from that lesson, so you learn the daily routine with nothing new to understand.",
+      phrases: [
+        { en: "The key point is that it optimises production.", fr: "L'essentiel, c'est que ça optimise la production." },
+        { en: "First, it takes the constraints into account.", fr: "Premièrement, ça prend les contraintes en compte." },
+        { en: "Second, it's easy for the support team to manage.", fr: "Deuxièmement, c'est facile à gérer pour l'équipe support." },
+        { en: "Third, we're at the final stage.", fr: "Troisièmement, nous sommes à l'étape finale." },
+        { en: "There are a lot of changes to make.", fr: "Il y a beaucoup de changements à faire." },
+        { en: "We've managed to handle their factory constraints.", fr: "Nous avons réussi à gérer les contraintes de leur usine." } ],
+      listen: { rec: "call", focus: "You know this call from class. Today, no text at all.", qs: [
+        { q: "What does Andrea need? (line 6)", opts: ["An extension on the payment terms", "A bigger discount", "A faster delivery"] },
+        { q: "Why does Junko hesitate? (line 7)", opts: ["Her company has regulations and its own cash flow to manage", "The order arrived late", "The invoice is wrong"] },
+        { q: "What does Junko decide? (line 11)", opts: ["She makes an exception this time", "She refuses", "She asks her manager"] } ] },
+      shadow: { rec: "call", lines: [
+        { line: "Line 1", who: "Junko", text: "Hello, Junko Mori speaking. How can I help you?" },
+        { line: "Line 4", who: "Andrea", text: "I'm calling about the invoice and the payment terms. I need a favour." },
+        { line: "Line 11", who: "Junko", text: "Yes, I think we can make an exception this time." } ] },
+      dictation: ["We're at the final stage of the project.", "There are a lot of changes to make.", "It takes all the planning constraints into account."],
+      pairs: [
+        { a: "optimise", b: "optimisation", kind: "same family", q: "The software ___ production.", opts: ["optimises", "optimisation"] },
+        { a: "plan", b: "planning", kind: "same family", q: "The ___ and scheduling of production is complex.", opts: ["planning", "plan"] },
+        { a: "schedule", b: "scheduling", kind: "same family", q: "It creates a realistic ___ from the data.", opts: ["schedule", "scheduling"] },
+        { a: "take into account", b: "consider", kind: "same meaning", q: "Which word means the same as 'to take into account'?", opts: ["to consider", "to count", "to forget"] },
+        { a: "the final stage", b: "the last step", kind: "same meaning", q: "Which words mean the same as 'the final stage'?", opts: ["the last step", "the first state", "the best part"] } ],
+      mistakes: ["account", "easy", "stage", "managed"],
+      speak: { secs: 60, task: "Question: What does your software do for a demanding client? Speak for 60 seconds. Give the answer in your first sentence. Then give three points: first, second, third.",
+        model: "The key point is that it optimises production. First, it takes the constraints into account. Second, it is easy for the support team to manage. Third, the final stage is clear.",
+        checks: ["My first sentence was the answer.", "I said 'IT optimises' with the subject 'it'.", "I gave three points: first, second, third.", "I said 'the final stage', not 'state'."],
+        stretch: "Say the same answer in 40 seconds, with your eyes off the screen." },
+      homework: "Tonight: Section 7 again. Say your answer one more time without reading. 1 minute." },
+
+    { n: 2, title: "Your story so far: finished, or still true?", focus: "Past simple or present perfect in your career story",
+      why: "Tense choice in narration is a weak point on your card. In this recording Selina tells her story with both tenses: 'I was in London for a couple of years' is finished, 'I've been back now for almost five months' is still true. You need the same choice for 'I implemented an APS solution' and 'I've worked for one and a half years'.",
+      phrases: [
+        { en: "I have an engineering degree.", fr: "J'ai un diplôme d'ingénieur." },
+        { en: "I've worked for one and a half years as an intern engineer.", fr: "J'ai travaillé pendant un an et demi comme ingénieur stagiaire." },
+        { en: "I implemented an APS solution for industrial sectors.", fr: "J'ai mis en place une solution APS pour des secteurs industriels." },
+        { en: "I've completed three projects and I'm working on the fourth.", fr: "J'ai terminé trois projets et je travaille sur le quatrième." },
+        { en: "So far, we've completed three projects.", fr: "Jusqu'ici, nous avons terminé trois projets." },
+        { en: "We handled the issue yesterday.", fr: "Nous avons géré le problème hier." } ],
+      listen: { rec: "friend", focus: "Two old friends meet. Listen for what is finished and what is still true.", qs: [
+        { q: "How long was Selina in London? (line 10)", opts: ["A couple of years", "Fifteen years", "Almost five months"] },
+        { q: "Why did she come back? (line 12)", opts: ["The job was not a dream and London was too expensive", "She got married", "Her parents asked her to"] },
+        { q: "How long has she been back? (line 14)", opts: ["Almost five months", "A couple of years", "Ten years"] } ] },
+      shadow: { rec: "friend", lines: [
+        { line: "Line 10", who: "Selina", text: "I was in London for a couple of years. But it didn't work out." },
+        { line: "Line 14 (start)", who: "Selina", text: "So, I came back. I've been back now for almost five months." },
+        { line: "Line 17 (end)", who: "Patrick", text: "We've just celebrated our tenth anniversary." } ] },
+      dictation: ["I've worked for one and a half years as an intern engineer.", "I implemented an APS solution.", "We handled the issue yesterday."],
+      pairs: [
+        { a: "implement", b: "implementation", kind: "same family", q: "I ___ an APS solution for industrial sectors.", opts: ["implemented", "implementation"] },
+        { a: "engineer", b: "engineering", kind: "same family", q: "I have an ___ degree.", opts: ["engineering", "engineer"] },
+        { a: "industry", b: "industrial", kind: "same family", q: "an APS solution for ___ sectors", opts: ["industrial", "industry"] },
+        { a: "complete", b: "finish", kind: "same meaning", q: "Which sentence means 'we have finished three projects up to now'?", opts: ["So far, we've completed three projects.", "So far, we complete three projects.", "So far, we completed three projects yesterday."] },
+        { a: "work out", b: "succeed", kind: "same meaning", q: "Which words mean the same as 'it didn't work out'?", opts: ["it didn't succeed", "it didn't start", "it didn't cost much"] } ],
+      mistakes: ["gone", "managed", "modelling", "demanding"],
+      speak: { secs: 45, task: "Question: Tell me about your experience. Speak for 45 seconds. First sentence: your job and your years of experience. Then two finished facts in the past simple. Then one result that is true now, in the present perfect.",
+        model: "I'm a supply chain consultant with around 3 years of experience. I have an engineering degree. I implemented an APS solution for industrial sectors. I've completed three projects and I'm working on the fourth.",
+        checks: ["My first sentence gave my job and my experience.", "Finished facts were in the past simple: I implemented, I worked.", "One result was in the present perfect: I've completed.", "I did not say 'like'."],
+        stretch: "Say it again in 30 seconds, without reading." },
+      homework: "Tonight: Section 3 again. Shadow line 14 with the recording, five times. 2 minutes." },
+
+    { n: 3, title: "Irregular pasts in your project story", focus: "ran into · had · was · sped up · came · left · thought",
+      why: "Irregular pasts are the first weak point on your card, and 'speeded' for 'sped up' and 'has gone' are both on your mistakes list. Day 3 uses the same recording as Day 2. You already know the story, so your ear is free to catch the forms: thought, came, left.",
+      phrases: [
+        { en: "We ran into an issue with the data.", fr: "Nous avons rencontré un problème avec les données." },
+        { en: "We had many configuration issues.", fr: "Nous avons eu beaucoup de problèmes de configuration." },
+        { en: "The bottleneck was the planning.", fr: "Le goulot d'étranglement, c'était la planification." },
+        { en: "The software sped up the planning.", fr: "Le logiciel a accéléré la planification." },
+        { en: "The deadline was coming, and there were a lot of changes to make.", fr: "L'échéance approchait, et il y avait beaucoup de changements à faire." },
+        { en: "The result was that we could plan with all the factory constraints.", fr: "Le résultat : nous avons pu planifier avec toutes les contraintes de l'usine." } ],
+      listen: { rec: "friend", focus: "Second time with this recording. Listen only for the past forms.", qs: [
+        { q: "Line 9: Patrick ___ she had moved to London.", opts: ["thought", "thinked", "was think"] },
+        { q: "Line 14: what did Selina do after London?", opts: ["She came back.", "She comed back.", "She has came back."] },
+        { q: "Line 15: Patrick says he never ___ his home town.", opts: ["left", "leaved", "has leave"] } ] },
+      shadow: { rec: "friend", lines: [
+        { line: "Line 9 (end)", who: "Patrick", text: "I thought you'd moved to London." },
+        { line: "Line 12 (start)", who: "Selina", text: "The dream job wasn't really a dream, you know?" },
+        { line: "Line 15 (end)", who: "Patrick", text: "I never left here." } ] },
+      dictation: ["We ran into an issue with the data.", "The bottleneck was the planning.", "We had many configuration issues."],
+      pairs: [
+        { a: "an issue", b: "a problem", kind: "same meaning", q: "We ran into an issue. Which word means the same as 'an issue'?", opts: ["a problem", "an exit", "a result"] },
+        { a: "a bottleneck", b: "a blocking point", kind: "same meaning", q: "What is a bottleneck?", opts: ["The step that blocks many operations", "The last step of a project", "A client who asks a lot"] },
+        { a: "configure", b: "configuration", kind: "same family", q: "We had many ___ issues.", opts: ["configuration", "configure"] },
+        { a: "deliver", b: "delivery", kind: "same family", q: "Third, it was about ___ the project on time.", opts: ["delivering", "delivery"] },
+        { a: "manage", b: "management", kind: "same family", q: "Second, it was about change ___.", opts: ["management", "manage"] } ],
+      mistakes: ["coming", "sped", "gone", "stage"],
+      speak: { secs: 60, task: "Tell the story of your first project, all in the past. Speak for 60 seconds. Use three steps: the main problem was, the key point was, the result was.",
+        model: "For my first project, the main problem was meeting all the client's constraints in the short term. The key point was to use many APS features. The result was that we could plan with all the factory constraints.",
+        checks: ["I used: the main problem was, the key point was, the result was.", "Every finished action was in the past simple.", "I used two irregular pasts or more: ran into, had, was, sped up.", "I did not say 'like'."],
+        stretch: "Add one background action with was + -ing: 'The deadline was coming, so we...'" },
+      homework: "This week: 10 minutes of speaking on Tandem or HelloTalk, without 'like'. Tell your first project story from Section 7." },
+
+    { n: 4, title: "Compare two things clearly", focus: "the main similarity is that · whereas · while",
+      why: "Your card asks for clear, structured, concise delivery, and a consulting interview asks you to compare options. Two students compare Mars and Earth with the exact tools: 'the main similarity is that', 'whereas', 'while'. The topic is simple on purpose. You then use the same tools on the ORTEMS modules.",
+      phrases: [
+        { en: "In ORTEMS, we have three types of modules.", fr: "Dans ORTEMS, nous avons trois types de modules." },
+        { en: "The first module is advanced planning and scheduling.", fr: "Le premier module est la planification et l'ordonnancement avancés." },
+        { en: "The main similarity between the two machines is that they have the same inputs and outputs.", fr: "La principale ressemblance entre les deux machines, c'est qu'elles ont les mêmes entrées et sorties." },
+        { en: "The first module is for scheduling, whereas the second is for strategic planning.", fr: "Le premier module sert à l'ordonnancement, alors que le deuxième sert à la planification stratégique." },
+        { en: "Based on my experience, you should implement the second module.", fr: "D'après mon expérience, vous devriez mettre en place le deuxième module." },
+        { en: "Let me put it another way. What I mean is...", fr: "Je le dis autrement. Ce que je veux dire, c'est..." } ],
+      listen: { rec: "mars", focus: "Two students compare Mars and Earth. Listen for how they compare, not for the science.", qs: [
+        { q: "What is the first similarity Student 1 gives? (line 2)", opts: ["Both planets can support human life", "Both planets are the same colour", "Both planets are the same size"] },
+        { q: "How does Student 2 show the temperature difference? (line 3)", opts: ["Mars is about minus 55 degrees, whereas Earth is that cold only in places like Antarctica", "Mars is hotter than Earth", "Both planets have the same temperature"] },
+        { q: "Which linking word contrasts the two distances in line 5?", opts: ["while", "because", "so"] } ] },
+      shadow: { rec: "mars", lines: [
+        { line: "Line 2 (end)", who: "Student 1", text: "the main similarity between Mars and Earth is that they can both support human life." },
+        { line: "Line 10", who: "Student 1", text: "Their sizes are pretty different. Mars is about half the size of Earth." },
+        { line: "Line 19 (start)", who: "Student 2", text: "Gravity is another difference." } ] },
+      dictation: ["In ORTEMS, we have three types of modules.", "The two machines can be part of the same grouping.", "You should implement the second module."],
+      pairs: [
+        { a: "similar", b: "similarity", kind: "same family", q: "The main ___ between the two machines is that they have the same inputs and outputs.", opts: ["similarity", "similar"] },
+        { a: "different", b: "difference", kind: "same family", q: "Gravity is another ___.", opts: ["difference", "different"] },
+        { a: "compare", b: "comparing", kind: "same family", q: "strategic planning by ___ your factory's capacity with your orders", opts: ["comparing", "compare"] },
+        { a: "whereas", b: "while", kind: "same meaning", q: "Which word means the same as 'whereas'?", opts: ["while", "because", "so"] },
+        { a: "strengths", b: "strong points", kind: "right word", q: "This software has many ___.", opts: ["strengths", "assets", "forces"] } ],
+      mistakes: ["beliefs", "vegans", "protests", "account"],
+      speak: { secs: 60, task: "A client asks: which ORTEMS module is right for us? Speak for 60 seconds. First sentence: your recommendation. Then one similarity, one difference with 'whereas', and one reason.",
+        model: "Based on my experience, you should implement the second module. In ORTEMS, we have three types of modules. The first module is advanced planning and scheduling, whereas the second is manufacturing planning. You're looking for strategic planning by comparing your factory's capacity with your orders.",
+        checks: ["My first sentence was my recommendation.", "I used 'whereas' or 'while' one time.", "I said 'orders', not 'commands'.", "I finished in 60 seconds or less."],
+        stretch: "Explain 'a machine grouping' in two sentences. Then say: 'Let me put it another way' and explain again." },
+      homework: "Tonight: Section 1 again. Say phrases 3 and 4 aloud, three times each. 2 minutes." },
+
+    { n: 5, title: "Options, budget and constraints", focus: "First B2 recording · constraints found late",
+      why: "This is your first B2 recording. A supplier explains a problem to a client, gives options and talks about budget limits. It is your own job: a client with constraints. 'Take constraints into account' is on your mistakes list, and this call shows what happens when a constraint is found late.",
+      phrases: [
+        { en: "We're going to have an issue with the logistics or the budget.", fr: "Nous allons avoir un problème avec la logistique ou avec le budget." },
+        { en: "So what are our options?", fr: "Alors, quelles sont nos options ?" },
+        { en: "It's within the budget.", fr: "C'est dans le budget." },
+        { en: "We shouldn't go over that.", fr: "Nous ne devrions pas dépasser cela." },
+        { en: "We have to take these constraints into account.", fr: "Nous devons prendre ces contraintes en compte." },
+        { en: "There are three constraints in this project.", fr: "Il y a trois contraintes dans ce projet." } ],
+      listen: { rec: "party", focus: "Sam, an event planner, calls his client Ayako about a piano for a party.", qs: [
+        { q: "What is the real problem with the baby grand piano? (line 10)", opts: ["It is too wide for the entrance door", "It is too expensive", "It is not available on the date"] },
+        { q: "How much can Ayako stretch the budget? (line 17)", opts: ["By about ten per cent", "By fifty per cent", "Not at all"] },
+        { q: "Which option fits through the door on the ground floor? (lines 20 and 22)", opts: ["An upright piano", "A baby grand piano", "A crane"] } ] },
+      shadow: { rec: "party", lines: [
+        { line: "Line 6", who: "Sam", text: "we're going to either have an issue with the logistics or the budget, or possibly both." },
+        { line: "Line 11", who: "Ayako", text: "So what are our options?" },
+        { line: "Line 17", who: "Ayako", text: "we can definitely stretch the budget by about ten per cent, but we shouldn't go over that." } ] },
+      dictation: ["There are three constraints in this project.", "We have to take these constraints into account.", "So what are our options?"],
+      pairs: [
+        { a: "exceed", b: "go over", kind: "same meaning", q: "Which words mean the same as 'exceed the budget'?", opts: ["go over the budget", "cut the budget", "stay within the budget"] },
+        { a: "source", b: "find", kind: "same meaning", q: "'Have you been able to source one?' Which word means the same as 'source'?", opts: ["find", "sell", "repair"] },
+        { a: "a constraint", b: "a limit", kind: "same meaning", q: "What is a constraint?", opts: ["A limit that the plan must respect", "A strength of the software", "The result of the project"] },
+        { a: "available", b: "availability", kind: "same family", q: "It's ___ for the date you want.", opts: ["available", "availability"] },
+        { a: "add", b: "additional", kind: "same family", q: "We'd need two to three ___ people.", opts: ["additional", "addition"] } ],
+      mistakes: ["account", "demanding", "modelling", "easy"],
+      speak: { secs: 60, task: "Explain the planning and scheduling of one of your projects, with its constraints. Speak for 60 seconds. First sentence: is the project on track? Then three points.",
+        model: "We're on track to deliver the project by March. The planning and scheduling of this project is complex. There are three constraints. We've managed to handle the first one.",
+        checks: ["My first sentence was the answer: on track or not.", "I said 'there are' with a plural.", "I said 'take ... into account'.", "I gave three points: first, second, third."],
+        stretch: "Add one option, as Sam does: 'One option is to... It would...'" },
+      homework: "Tonight: Section 2 again. Listen to the whole recording one more time with the transcript open. 4 minutes." },
+
+    { n: 6, title: "Recommend one option", focus: "would · one option is · fewer problems",
+      why: "On 3 December you answered 'What does your software do for a demanding client?' with the answer first and three points, and Stephen wrote that this structure is in place. Day 6 adds the next step for consulting: recommend one option and say what it would cost. Sam does this in lines 14 to 22 of yesterday's recording.",
+      phrases: [
+        { en: "One option is to implement the second module.", fr: "Une option est de mettre en place le deuxième module." },
+        { en: "That would work, though it would increase the cost considerably.", fr: "Ça marcherait, mais ça augmenterait beaucoup le coût." },
+        { en: "Would the second module be an option?", fr: "Est-ce que le deuxième module serait une option ?" },
+        { en: "It would cause fewer problems.", fr: "Ça causerait moins de problèmes." },
+        { en: "Sorry if I wasn't being clear.", fr: "Désolé si je n'ai pas été clair." },
+        { en: "Let me think about it and I'll call you back later today.", fr: "Laissez-moi y réfléchir et je vous rappelle plus tard dans la journée." } ],
+      listen: { rec: "party", focus: "Second time with this recording. Listen for the options and their cost.", qs: [
+        { q: "Why does the crane idea not work? (line 18)", opts: ["It would add a further fifty per cent to the budget", "The balcony door is too small", "The crane is not available"] },
+        { q: "What does Sam suggest instead? (line 20)", opts: ["An upright piano", "A smaller party", "A different date"] },
+        { q: "What will Ayako do next? (line 25)", opts: ["Think about it and call back later today", "Sign the contract now", "Cancel the piano"] } ] },
+      shadow: { rec: "party", lines: [
+        { line: "Line 16 (start)", who: "Sam", text: "That would work, though it would increase the cost considerably" },
+        { line: "Line 18 (middle)", who: "Sam", text: "Sorry if I wasn't being clear." },
+        { line: "Line 22 (start)", who: "Sam", text: "It would fit through the door on the ground floor and cause fewer problems." } ] },
+      dictation: ["It can be integrated with any type of ERP without a connector.", "It creates a realistic schedule from the data.", "That would work, though it would increase the cost."],
+      pairs: [
+        { a: "integrate", b: "integration", kind: "same family", q: "It can be ___ with any type of ERP without a connector.", opts: ["integrated", "integration"] },
+        { a: "real", b: "realistic", kind: "same family", q: "It creates a ___ schedule from the data.", opts: ["realistic", "reality"] },
+        { a: "considerable", b: "considerably", kind: "same family", q: "It would increase the cost ___.", opts: ["considerably", "considerable"] },
+        { a: "a further", b: "an additional", kind: "same meaning", q: "Which words mean the same as 'a further fifty per cent'?", opts: ["an additional fifty per cent", "fifty per cent less", "exactly fifty per cent in total"] },
+        { a: "inventive", b: "creative", kind: "same meaning", q: "Which words mean the same as 'an inventive solution'?", opts: ["a creative solution", "an expensive solution", "a slow solution"] } ],
+      mistakes: ["managed", "stage", "sped", "beliefs"],
+      speak: { secs: 60, task: "A client asks: which ORTEMS module should we implement? Speak for 60 seconds. First sentence: your recommendation. Then three points. Then one cost or risk with 'would'.",
+        model: "Based on my experience, you should implement the second module. First, you're looking for strategic planning. Second, it can be integrated with any type of ERP without a connector. Third, it respects all the factory's constraints. The modelling would take time, because you have a lot of constraints.",
+        checks: ["My first sentence was my recommendation.", "I gave three points: first, second, third.", "I said one sentence with 'would'.", "I said 'strengths' or 'orders', not 'assets' or 'commands'."],
+        stretch: "The client says no. Give a second option in 20 seconds: 'Would ... be an option? It would cause fewer problems.'" },
+      homework: "Tonight: Section 7 again. Record your recommendation on your phone and listen to it one time. 3 minutes." },
+
+    { n: 7, title: "Checkpoint: the customer call, by ear", focus: "Half way · same call as Day 1, harder tasks",
+      why: "You are half way. You heard this call in class on 3 December and shadowed it on Day 1. Today you write lines from it by ear and you play the customer for 90 seconds. Compare your rating with Day 1: if the call feels easy now, your ear and your business phrasing have moved.",
+      phrases: [
+        { en: "I'm calling about the invoice and the payment terms.", fr: "J'appelle au sujet de la facture et des conditions de paiement." },
+        { en: "I need an extension on the payment terms.", fr: "J'ai besoin d'un délai supplémentaire sur les conditions de paiement." },
+        { en: "We're having some cash flow problems.", fr: "Nous avons des problèmes de trésorerie." },
+        { en: "I promise this won't become the norm.", fr: "Je vous promets que cela ne deviendra pas la norme." },
+        { en: "Let me see what I can do.", fr: "Je vais voir ce que je peux faire." },
+        { en: "Can you send me a quick email confirmation?", fr: "Pouvez-vous m'envoyer une confirmation rapide par e-mail ?" } ],
+      listen: { rec: "call", focus: "Third time with this call. Listen for the details you missed before.", qs: [
+        { q: "What second thing does Andrea want? (line 8)", opts: ["To place another new order", "To cancel the last order", "To change supplier"] },
+        { q: "Why will her cash flow problem be solved? (lines 8 and 9)", opts: ["The new order is for a customer who pays on delivery", "The bank gave her a loan", "Junko gives her a discount"] },
+        { q: "What does Andrea ask for at the end? (line 14)", opts: ["A quick email confirmation of the extension", "A new invoice", "A phone call next week"] } ] },
+      shadow: { rec: "call", lines: [
+        { line: "Line 6 (end)", who: "Andrea", text: "You'd really be helping us out if you could extend it to 60 days." },
+        { line: "Line 7 (end)", who: "Junko", text: "We've got regulations at our end, and also have to manage our own cash flow." },
+        { line: "Line 13", who: "Junko", text: "And we appreciate your business, Andrea. It works both ways." } ] },
+      dictation: ["I need an extension on the payment terms.", "I think we can make an exception this time.", "Can you send me a quick email confirmation?"],
+      pairs: [
+        { a: "extend", b: "extension", kind: "same family", q: "I need an ___ on the payment terms.", opts: ["extension", "extend"] },
+        { a: "confirm", b: "confirmation", kind: "same family", q: "Can you send me a quick email ___?", opts: ["confirmation", "confirm"] },
+        { a: "pay", b: "payment", kind: "same family", q: "I'm calling about the invoice and the ___ terms.", opts: ["payment", "pay"] },
+        { a: "deliver", b: "delivery", kind: "same family", q: "It's for an important customer and they pay on ___.", opts: ["delivery", "deliver"] },
+        { a: "a favour", b: "some help", kind: "same meaning", q: "Which sentence means the same as 'I need a favour'?", opts: ["I need you to help me with something.", "I need a discount.", "I need a new contract."] } ],
+      mistakes: ["coming", "gone", "protests", "vegans"],
+      speak: { secs: 90, task: "You are the customer. Call your supplier and ask for an extension on the payment terms. Speak for 90 seconds. Say why you are calling, ask, give three points, then ask for a confirmation.",
+        model: "I'm calling about the invoice. I need an extension on the payment terms. First, we're having some cash flow problems. Second, I want to place a new order. Third, I promise this won't become the norm. Can you send me a quick email confirmation?",
+        checks: ["I said why I was calling in my first sentence.", "I gave three points: first, second, third.", "I asked for a confirmation at the end.", "I did not say 'like'."],
+        stretch: "Now be the supplier for 45 seconds: answer the phone, say what you can do, and close the call." },
+      homework: "This week: 10 minutes of speaking on Tandem or HelloTalk, without 'like'. Play the customer call from Section 7." },
+
+    { n: 8, title: "Numbers and results", focus: "posted · above forecast · an increase of 11 per cent",
+      why: "A US tech company reports results every quarter, and a consultant presents numbers to clients. Your card asks for precise vocabulary. The second news item is about a tech company's quarterly results, with the exact words: posted, above forecast, an increase of 11 per cent.",
+      phrases: [
+        { en: "The company posted quarterly results above forecast.", fr: "L'entreprise a publié des résultats trimestriels supérieurs aux prévisions." },
+        { en: "This represents an increase of 11 per cent.", fr: "Cela représente une hausse de 11 %." },
+        { en: "Back in March, the CEO issued a profit warning.", fr: "En mars, le PDG a émis un avertissement sur les résultats." },
+        { en: "We're on track to deliver the project by March.", fr: "Nous sommes en bonne voie pour livrer le projet d'ici mars." },
+        { en: "I've worked for a year and a half as an engineering intern.", fr: "J'ai travaillé pendant un an et demi comme ingénieur stagiaire." },
+        { en: "So far, we've completed three projects.", fr: "Jusqu'ici, nous avons terminé trois projets." } ],
+      listen: { rec: "news", focus: "There are three news items. Today, focus on the second item. It starts with 'Moving on'.", qs: [
+        { q: "Were ONK's quarterly results good or bad? (item 2, sentence 1)", opts: ["Good: above forecast", "Bad: below forecast", "Exactly as forecast"] },
+        { q: "What was the quarterly revenue? (item 2, sentence 3)", opts: ["US$14.8 billion", "US$40 billion", "US$1.20 billion"] },
+        { q: "How many 40d devices did they sell over the quarter? (item 2, sentence 4)", opts: ["21 million", "11 million", "34 million"] } ] },
+      shadow: { rec: "news", lines: [
+        { line: "Item 2, sentence 1", who: "Newsreader", text: "Moving on, the global digital powerhouse ONK today posted quarterly results which were above forecast." },
+        { line: "Item 2, sentence 3 (end)", who: "Newsreader", text: "which represents an increase of 11 per cent from the same quarter a year ago." },
+        { line: "Item 2, sentence 4", who: "Newsreader", text: "They also announced that they had sold 21 million 40d devices over the quarter." } ] },
+      dictation: ["This represents an increase of 11 per cent.", "The results were above forecast.", "We're on track to deliver the project by March."],
+      pairs: [
+        { a: "to increase", b: "an increase", kind: "same family", q: "This represents an ___ of 11 per cent.", opts: ["increase", "increasing"] },
+        { a: "above forecast", b: "better than expected", kind: "same meaning", q: "Which words mean the same as 'above forecast'?", opts: ["better than expected", "worse than expected", "as expected"] },
+        { a: "post results", b: "publish results", kind: "same meaning", q: "Which words mean the same as 'ONK posted quarterly results'?", opts: ["ONK published its results for the quarter", "ONK lost its results for the quarter", "ONK changed its results for the quarter"] },
+        { a: "lose", b: "losses", kind: "same family", q: "There were fears that there would be ___ following the recall.", opts: ["losses", "loses"] },
+        { a: "quarter", b: "quarterly", kind: "same family", q: "The company posted ___ revenue of US$14.8 billion.", opts: ["quarterly", "quarter"] } ],
+      mistakes: ["sped", "modelling", "easy", "demanding"],
+      speak: { secs: 45, task: "Report ONK's results to your manager. Speak for 45 seconds. First sentence: good quarter or bad quarter? Then three numbers.",
+        model: "It was a good quarter: results were above forecast. First, revenue was 14.8 billion dollars, an increase of 11 per cent. Second, they sold 21 million devices. Third, the gross margin will be 34 to 35 per cent.",
+        checks: ["My first sentence said good or bad.", "I gave three numbers clearly.", "I said 'an increase OF 11 per cent'.", "I used the past simple for the quarter: posted, sold, was."],
+        stretch: "Add one sentence about March: 'Back in March, the CEO issued a profit warning.' Then say why the result is a surprise." },
+      homework: "Tonight: Section 3 again. Shadow the second news item with the recording, two times. 3 minutes." },
+
+    { n: 9, title: "Give your reasons", focus: "There are a number of reasons · A key reason for this is",
+      why: "Interviewers at consulting firms ask 'why?'. Your structure is answer first, then three points. The third news item does it in a few seconds: a trend, then 'There are a number of reasons', then 'A key reason for this is'. You copy that frame to present the strengths of your software.",
+      phrases: [
+        { en: "There are a number of reasons for this.", fr: "Il y a plusieurs raisons à cela." },
+        { en: "A key reason for this is that it respects all the factory's constraints.", fr: "Une raison essentielle, c'est qu'il respecte toutes les contraintes de l'usine." },
+        { en: "This software has many strengths.", fr: "Ce logiciel a beaucoup de points forts." },
+        { en: "First, it helps clients optimise their production.", fr: "Premièrement, il aide les clients à optimiser leur production." },
+        { en: "Second, it can be integrated with any type of ERP without a connector.", fr: "Deuxièmement, il peut être intégré à tout type d'ERP sans connecteur." },
+        { en: "Third, it creates a realistic schedule from the data.", fr: "Troisièmement, il crée un planning réaliste à partir des données." } ],
+      listen: { rec: "news", focus: "Same recording as Day 8. Today, focus on the third and final item, about cash.", qs: [
+        { q: "What is the trend? (item 3, sentence 2)", opts: ["More people use cashless payment", "More people use coins and notes", "More shops are closing"] },
+        { q: "What is a key reason? (item 3, sentence 4)", opts: ["People want to carry fewer things when they leave home", "Cash is more expensive to use", "Banks have stopped making notes"] },
+        { q: "What have some retailers done? (item 3, sentence 6)", opts: ["They've stopped accepting cash", "They've stopped accepting cards", "They've closed their shops"] } ] },
+      shadow: { rec: "news", lines: [
+        { line: "Item 3, sentence 2", who: "Newsreader", text: "The nationwide trend of using cashless payment options is increasing." },
+        { line: "Item 3, sentence 3", who: "Newsreader", text: "There are a number of reasons for this development." },
+        { line: "Item 3, sentence 6 (start)", who: "Newsreader", text: "More and more retailers are accepting cashless payments" } ] },
+      dictation: ["There are a number of reasons for this.", "This software has many strengths.", "It creates a realistic schedule from the data."],
+      pairs: [
+        { a: "strong", b: "strengths", kind: "same family", q: "This software has many ___.", opts: ["strengths", "strongs"] },
+        { a: "a key reason", b: "a main reason", kind: "same meaning", q: "Which words mean the same as 'a key reason'?", opts: ["a main reason", "a small reason", "a secret reason"] },
+        { a: "appealing", b: "attractive", kind: "same meaning", q: "Which words mean the same as 'particularly appealing'?", opts: ["very attractive", "very expensive", "very difficult"] },
+        { a: "develop", b: "development", kind: "same family", q: "There are a number of reasons for this ___.", opts: ["development", "develop"] },
+        { a: "retail", b: "retailers", kind: "same family", q: "More and more ___ are accepting cashless payments.", opts: ["retailers", "retails"] } ],
+      mistakes: ["beliefs", "protests", "account", "managed"],
+      speak: { secs: 60, task: "Question: Why should a client choose your software? Speak for 60 seconds. First sentence: the answer. Then say 'There are three reasons' and give them: first, second, third.",
+        model: "This software has many strengths. First, it helps clients optimise their production by proposing the best sequencing of operations. Second, it can be integrated with any type of ERP without a connector. Third, it respects all the factory's constraints and creates a realistic schedule from the data.",
+        checks: ["My first sentence was the answer.", "I said 'strengths', not 'assets'.", "I said 'helps clients optimise'.", "I gave three reasons in 60 seconds or less."],
+        stretch: "Start with who you are: 'I'm Wassim, a supply chain consultant with around 3 years of experience.' 75 seconds in total, no notes." },
+      homework: "Tonight: Section 7 again. Say your three reasons without reading. 1 minute." },
+
+    { n: 10, title: "Tell what happened", focus: "knew · thought · heard · brought · took · won",
+      why: "This is the hardest recording so far, and it is all narration: two colleagues tell what happened in a team. In lines 2 to 7 you hear knew, thought, heard, told, took, brought, saw and won. Irregular pasts are the first weak point on your card, so today you catch them by ear at natural speed.",
+      phrases: [
+        { en: "I brought it up at the meeting.", fr: "J'en ai parlé pendant la réunion." },
+        { en: "I knew the client had a lot of constraints.", fr: "Je savais que le client avait beaucoup de contraintes." },
+        { en: "I thought it was a data issue.", fr: "Je pensais que c'était un problème de données." },
+        { en: "The client told me about the deadlines.", fr: "Le client m'a parlé des délais." },
+        { en: "We saw the bottleneck in the planning.", fr: "Nous avons vu le goulot d'étranglement dans la planification." },
+        { en: "The project went well, and we sped up the planning.", fr: "Le projet s'est bien passé et nous avons accéléré la planification." } ],
+      listen: { rec: "rumours", focus: "Will and Kiera talk about a manager, John, and a colleague, Susanne. Listen for the story of Susanne's idea.", qs: [
+        { q: "What did Kiera think about John's absence? (line 2)", opts: ["She thought it was for personal reasons", "She thought he was on holiday", "She knew he was fired"] },
+        { q: "What did Susanne do with her project idea? (line 5)", opts: ["She brought it up at the monthly creative workshop", "She sent it by email", "She kept it secret"] },
+        { q: "What did John do with her idea? (line 5)", opts: ["He took credit for it", "He rejected it", "He forgot it"] } ] },
+      shadow: { rec: "rumours", lines: [
+        { line: "Line 2", who: "Kiera", text: "I knew he was away but I thought it was for personal reasons?" },
+        { line: "Line 4 (end)", who: "Kiera", text: "I've heard stories about him for years." },
+        { line: "Line 6", who: "Kiera", text: "It won an award, didn't it?" } ] },
+      dictation: ["I brought it up at the meeting.", "I thought it was a data issue.", "We ran into an issue with the data."],
+      pairs: [
+        { a: "recognise", b: "recognition", kind: "same family", q: "There was zero ___ of her contribution.", opts: ["recognition", "recognise"] },
+        { a: "contribute", b: "contribution", kind: "same family", q: "There was zero recognition of her ___.", opts: ["contribution", "contribute"] },
+        { a: "investigate", b: "investigation", kind: "same family", q: "They're doing a full ___.", opts: ["investigation", "investigate"] },
+        { a: "bring up", b: "mention", kind: "same meaning", q: "Which words mean the same as 'she brought it up at the workshop'?", opts: ["she mentioned it", "she cancelled it", "she carried it"] },
+        { a: "take credit for", b: "say it was yours", kind: "same meaning", q: "Which sentence means the same as 'he took credit for her idea'?", opts: ["He said the idea was his.", "He paid for her idea.", "He thanked her for the idea."] } ],
+      mistakes: ["coming", "sped", "gone", "vegans"],
+      speak: { secs: 60, task: "Tell the story of one problem in one of your projects, all in the past. Speak for 60 seconds. What was the problem? What did you do? What was the result?",
+        model: "We had many configuration issues: first, it was about the data; second, it was about change management; and third, it was about delivering the project on time. We ran into an issue with the data. The result was that we could plan with all the factory constraints.",
+        checks: ["Every finished action was in the past simple.", "I used three irregular pasts or more: had, was, ran into, brought, took, saw, went.", "I gave one clear result: 'The result was that...'", "I did not say 'like'."],
+        stretch: "Add one background action: 'The deadline was coming, so...'" },
+      homework: "Tonight: Section 3 again. Echo lines 2, 4 and 6 with the recording. 3 minutes." },
+
+    { n: 11, title: "Shadow the story, then tell yours", focus: "Past simple and was + -ing together",
+      why: "Yesterday you caught the irregular pasts by ear. Today you say them at natural speed with the human voices, because your card asks for a better accent. Then you mix the past simple and 'was + -ing' in your own project story: 'was coming' is on your mistakes list.",
+      phrases: [
+        { en: "The deadline was coming and there were a lot of changes to make.", fr: "L'échéance approchait et il y avait beaucoup de changements à faire." },
+        { en: "While we were working on the modelling, we ran into an issue with the data.", fr: "Pendant que nous travaillions sur la modélisation, nous avons rencontré un problème avec les données." },
+        { en: "The client is happy because we've managed to handle their factory constraints.", fr: "Le client est content parce que nous avons réussi à gérer les contraintes de son usine." },
+        { en: "The project is going well because we're at the final stage.", fr: "Le projet se passe bien parce que nous sommes à l'étape finale." },
+        { en: "We moved an operation to a different scheduling bucket.", fr: "Nous avons déplacé une opération vers une autre période d'ordonnancement." },
+        { en: "Many operations were blocked because the machine was already in use.", fr: "Beaucoup d'opérations étaient bloquées parce que la machine était déjà utilisée." } ],
+      listen: { rec: "rumours", focus: "Second time with this recording. Listen for the background: what people were doing and how they felt.", qs: [
+        { q: "Line 5: what do people say John was always doing?", opts: ["He was always shouting and screaming", "He was always helping the team", "He was always arriving late"] },
+        { q: "Line 7: how did Susanne feel?", opts: ["She was furious but she couldn't do anything about it", "She was happy with the award", "She was not interested"] },
+        { q: "Line 10: what did people in meetings learn to do?", opts: ["To keep their mouths shut", "To speak first", "To take notes"] } ] },
+      shadow: { rec: "rumours", lines: [
+        { line: "Line 7 (middle)", who: "Will", text: "She was furious but she couldn't do anything about it." },
+        { line: "Line 10 (middle)", who: "Kiera", text: "I've been in meetings with him and we all learned to keep our mouths shut." },
+        { line: "Line 12 (middle)", who: "Kiera", text: "there was a whole team of people working with him." } ] },
+      dictation: ["The deadline was coming.", "Many operations were blocked because the machine was already in use.", "We've managed to handle their factory constraints."],
+      pairs: [
+        { a: "operate", b: "operations", kind: "same family", q: "It proposes the best sequencing of ___.", opts: ["operations", "operates"] },
+        { a: "sequence", b: "sequencing", kind: "same family", q: "Second, it optimises the ___ of operations.", opts: ["sequencing", "sequenced"] },
+        { a: "lead time", b: "duration", kind: "same meaning", q: "What is lead time?", opts: ["The duration of a work order that has several operations", "A late delivery", "The first step of a project"] },
+        { a: "furious", b: "very angry", kind: "same meaning", q: "Which words mean the same as 'She was furious'?", opts: ["She was very angry.", "She was very tired.", "She was very busy."] },
+        { a: "a deadline", b: "a final date", kind: "same meaning", q: "The client must respect the deadlines set by his customers. What is a deadline?", opts: ["The date when the work must be finished", "The price of the work", "A problem with the data"] } ],
+      mistakes: ["stage", "easy", "coming", "modelling"],
+      speak: { secs: 75, task: "Question: How is your project going? Speak for 75 seconds. First sentence in the present: the answer. Then the story of this month in the past simple, with one 'was + -ing'. Then the result now with 'we've managed to'.",
+        model: "It's going well. The modelling is complicated, because the client has a lot of constraints. While we were working on the modelling, we ran into an issue with the data. We've managed to handle their factory constraints, and we're on track to deliver the project by March.",
+        checks: ["My first sentence was the answer, in the present.", "My story was in the past simple.", "I used 'was' or 'were' + -ing one time.", "I gave the result with 'we've managed to'."],
+        stretch: "Give the same answer in 45 seconds." },
+      homework: "Tonight: Section 7 again. Record your answer on your phone and check the tenses. 3 minutes." },
+
+    { n: 12, title: "Mock interview: 90 seconds", focus: "Tell me about yourself · everything together",
+      why: "Your goal is a top consulting firm or a US tech company, and the interview starts with 'Tell me about yourself'. Today you put the 11 days together: answer first, three points, correct pasts and precise words, in 90 seconds. Record yourself and send the day to Stephen.",
+      phrases: [
+        { en: "I'm Wassim, a supply chain consultant with around 3 years of experience.", fr: "Je suis Wassim, consultant supply chain avec environ 3 ans d'expérience." },
+        { en: "I'm working on production planning transformation.", fr: "Je travaille sur la transformation de la planification de production." },
+        { en: "I use advanced planning and scheduling software called ORTEMS.", fr: "J'utilise un logiciel de planification et d'ordonnancement avancés qui s'appelle ORTEMS." },
+        { en: "I've completed three projects and I'm working on the fourth.", fr: "J'ai terminé trois projets et je travaille sur le quatrième." },
+        { en: "The key point is that it optimises the planning and scheduling of factory operations.", fr: "L'essentiel, c'est qu'il optimise la planification et l'ordonnancement des opérations de l'usine." },
+        { en: "Let me put it another way. What I mean is...", fr: "Je le dis autrement. Ce que je veux dire, c'est..." } ],
+      listen: { rec: "news", focus: "Last time with this recording. All three news items, one question for each.", qs: [
+        { q: "Item 1: what was the voter turnout? (sentence 3)", opts: ["54.5 per cent", "84 per cent", "11 per cent"] },
+        { q: "Item 2: what did the CEO do back in March? (sentence 2)", opts: ["He issued a profit warning", "He left the company", "He launched the 40d device"] },
+        { q: "Item 3: what do people use to pay? (sentence 5)", opts: ["Smartphones and smartwatches", "Coins and notes", "Laptops"] } ] },
+      shadow: { rec: "news", lines: [
+        { line: "Item 1, sentence 3", who: "Newsreader", text: "Overall, a 54.5 per cent voter turnout was registered." },
+        { line: "Item 2, sentence 1", who: "Newsreader", text: "Moving on, the global digital powerhouse ONK today posted quarterly results which were above forecast." },
+        { line: "Item 3, sentence 4 (start)", who: "Newsreader", text: "A key reason for this is a growing interest in reducing the number of items" } ] },
+      dictation: ["I'm a supply chain consultant with around 3 years of experience.", "I've completed three projects and I'm working on the fourth.", "It respects all the factory's constraints."],
+      pairs: [
+        { a: "consult", b: "consultant", kind: "same family", q: "I'm a supply chain ___.", opts: ["consultant", "consulting"] },
+        { a: "transform", b: "transformation", kind: "same family", q: "I'm working on production planning ___.", opts: ["transformation", "transform"] },
+        { a: "require", b: "requirements", kind: "same family", q: "The last module is synchronized planning ___.", opts: ["requirements", "requires"] },
+        { a: "orders", b: "what clients buy", kind: "right word", q: "You compare your factory's capacity with your ___.", opts: ["orders", "commands", "demands"] },
+        { a: "strategy", b: "strategic", kind: "same family", q: "You're looking for ___ planning.", opts: ["strategic", "strategy"] } ],
+      mistakes: ["demanding", "beliefs", "vegans", "protests"],
+      speak: { secs: 90, task: "Question: Tell me about yourself and your work. Speak for 90 seconds, with no notes. Record yourself on your phone. First sentence: who you are and your experience. Then three strengths of your software or of your work.",
+        model: "I'm Wassim, a supply chain consultant with around 3 years of experience. I'm working on production planning transformation using advanced planning and scheduling software called ORTEMS. This software has many strengths: first, it helps clients optimise their production by proposing the best sequencing of operations; second, it can be integrated with any type of ERP without a connector; and third, it respects all the factory's constraints and creates a realistic schedule from the data.",
+        checks: ["My first sentence said who I am and my experience.", "I gave three strengths: first, second, third.", "My tenses were right: I'm working on, I've completed, I implemented.", "I used precise words: strengths, orders, modelling, the final stage.", "I spoke for 90 seconds or less, without 'like'."],
+        stretch: "Add a 20-second project story in the past: the problem, what you did, the result." },
+      homework: "Now: press the email button and send today's answers to Stephen. Bring your phone recording to the next class." }
+  ]
+};
+/* ===================== END OF DATA BLOCK ===================== */
+
+(function () {
+"use strict";
+var KEY = "fb_wassim_daily_v2";
+var state, mem = null, storageOK = true, timerId = null;
+var P = DATA.profile;
+function $(s) { return document.querySelector(s); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function pad(n) { return (n < 10 ? "0" : "") + n; }
+function dstr(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function todayStr() { return dstr(new Date()); }
+function dayByN(n) { for (var i = 0; i < DATA.days.length; i++) { if (DATA.days[i].n === n) return DATA.days[i]; } return DATA.days[0]; }
+function maxDay() { return DATA.days[DATA.days.length - 1].n; }
+function load() { try { var r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (e) { storageOK = false; } return mem; }
+function save() { mem = state; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { storageOK = false; } }
+function shuffle(len, seedStr) {
+  var seed = 7, i; for (i = 0; i < seedStr.length; i++) { seed = (seed * 31 + seedStr.charCodeAt(i)) % 2147483647; }
+  var a = []; for (i = 0; i < len; i++) a.push(i);
+  for (i = len - 1; i > 0; i--) { seed = (seed * 48271) % 2147483647; var j = seed % (i + 1); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+
+/* ---------- state ---------- */
+function queued() { var out = []; Object.keys(DATA.mistakes).forEach(function (id) { var m = state.mist[id]; if (m && m.queued) out.push(id); }); return out; }
+function newCur(n, extra, stretch, outcome, fromDay) {
+  var d = dayByN(n), ids = d.mistakes.slice(), ex = [];
+  (extra || []).forEach(function (id) { if (DATA.mistakes[id] && ids.indexOf(id) < 0 && ex.length < 4) { ids.push(id); ex.push(id); } });
+  var variants = {};
+  ids.forEach(function (id) { var m = state.mist[id] || {}; variants[id] = (m.seen || 0) % DATA.mistakes[id].items.length; });
+  return { day: n, ids: ids, extra: ex, stretch: !!stretch, outcome: outcome || "start", fromDay: fromDay || null, done: false, doneDate: null, variants: variants,
+    work: { ratings: {}, said: {}, listen: {}, shadow: {}, dict: {}, pairs: {}, mist: {}, checks: {}, note: "", question: "" } };
+}
+function rollover() {
+  if (!state.cur) { state.cur = newCur(1, [], false, "start"); save(); return; }
+  if (state.cur.done && state.next && todayStr() > state.cur.doneDate) { startNext(); }
+}
+function startNext() { var nx = state.next; state.cur = newCur(nx.day, nx.extra, nx.stretch, nx.outcome, nx.from); state.next = null; save(); }
+function getDef(g, k) {
+  var c = state.cur, d = dayByN(c.day);
+  if (g === "listen") return d.listen.qs[k];
+  if (g === "pairs") return d.pairs[k];
+  var m = DATA.mistakes[k], it = m.items[c.variants[k] || 0];
+  return { q: it.q, opts: it.opts, note: m.note, fr: m.fr };
+}
+function tally(c) {
+  var d = dayByN(c.day), w = c.work, wrong = 0, total = 0, empty = 0;
+  function one(a) { total++; if (!a) { empty++; wrong++; } else if (!a.ok) { wrong++; } }
+  d.listen.qs.forEach(function (q, i) { one(w.listen[i]); });
+  d.dictation.forEach(function (q, i) { one(w.dict[i]); });
+  d.pairs.forEach(function (q, i) { one(w.pairs[i]); });
+  c.ids.forEach(function (id) { one(w.mist[id]); });
+  var hard = 0, easy = 0, rated = 0;
+  DATA.sections.forEach(function (s) { var r = w.ratings[s.key]; if (r) rated++; if (r === "hard") hard++; if (r === "easy") easy++; });
+  return { wrong: wrong, total: total, empty: empty, hard: hard, easy: easy, rated: rated };
+}
+function streak() {
+  var set = {}; state.log.forEach(function (l) { set[l.date] = 1; });
+  var d = new Date(), n = 0;
+  if (!set[dstr(d)]) d.setDate(d.getDate() - 1);
+  while (set[dstr(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function daysDone() { var set = {}; state.log.forEach(function (l) { set[l.day] = 1; }); return Object.keys(set).length; }
+function fixedCount() { var n = 0; Object.keys(DATA.mistakes).forEach(function (id) { var m = state.mist[id]; if (m && m.streak >= 2) n++; }); return n; }
+
+/* ---------- adaptation: the rule shown in "How this adapts" ---------- */
+function decide(c, t) {
+  var out = { from: c.day, day: c.day, extra: [], stretch: false, outcome: "next", text: "" };
+  if (t.hard >= 3 || t.wrong >= 6) {
+    out.outcome = "repeat";
+    out.text = "Next: Day " + c.day + " again. Reason: " + (t.hard >= 3 ? t.hard + " sections rated hard" : t.wrong + " wrong answers out of " + t.total) + ".";
+  } else {
+    if (c.day < maxDay()) { out.day = c.day + 1; }
+    else {
+      var worst = maxDay(), w = -1; state.log.forEach(function (l) { if (l.wrong > w) { w = l.wrong; worst = l.day; } });
+      out.day = worst; out.outcome = "bank";
+    }
+    if (t.easy >= 5 && t.wrong <= 1) { out.stretch = true; if (out.outcome === "next") out.outcome = "up"; }
+    out.text = out.outcome === "bank" ? "You have finished the 12 days. Ask Stephen for new days. Until then, next is Day " + out.day + ", the day with your most wrong answers."
+      : "Next: Day " + out.day + (out.stretch ? ", with the stretch speaking task. Reason: " + t.easy + " sections rated easy and " + t.wrong + " wrong." : ".");
+  }
+  var base = dayByN(out.day).mistakes;
+  out.extra = queued().filter(function (id) { return base.indexOf(id) < 0; }).slice(0, 4);
+  if (out.extra.length) { out.text += " Extra drill: " + out.extra.map(function (id) { return DATA.mistakes[id].label; }).join("; ") + "."; }
+  return out;
+}
+function finishDay() {
+  var c = state.cur, t = tally(c), today = todayStr();
+  if (c.done || t.rated < DATA.sections.length) return;
+  c.ids.forEach(function (id) {
+    var m = state.mist[id] || { seen: 0, streak: 0, queued: false, last: null }, a = c.work.mist[id];
+    m.seen++;
+    if (a && a.ok) { if (m.last !== today) m.streak++; if (m.streak >= 2) m.queued = false; }
+    else { m.streak = 0; m.queued = true; }
+    m.last = today; state.mist[id] = m;
+  });
+  var nx = decide(c, t);
+  c.done = true; c.doneDate = today; state.next = nx;
+  state.log.push({ date: today, day: c.day, title: dayByN(c.day).title, wrong: t.wrong, total: t.total, hard: t.hard, easy: t.easy, outcome: nx.outcome, report: report(c, t, nx) });
+  save(); renderAll();
+  var f = $("#finish"); if (f && f.scrollIntoView) f.scrollIntoView();
+}
+
+/* ---------- report text ---------- */
+function report(c, t, nx) {
+  var d = dayByN(c.day), w = c.work, L = [];
+  L.push(P.name + " | Daily practice | Day " + d.n + ": " + d.title);
+  L.push("Date: " + (c.doneDate || todayStr()));
+  L.push("Wrong answers: " + t.wrong + " of " + t.total + (t.empty ? " (" + t.empty + " empty)" : ""));
+  L.push("Ratings: " + DATA.sections.map(function (s, i) { return (i + 1) + " " + s.name + ": " + (w.ratings[s.key] || "not rated"); }).join(" | "));
+  function line(g, k, def) { var a = w[g][k]; return !a ? "empty" : a.ok ? "ok" : "WRONG (chose: " + def.opts[a.pick] + ")"; }
+  L.push(""); L.push("2 Listening (" + DATA.recordings[d.listen.rec].title + ")");
+  d.listen.qs.forEach(function (q, i) { L.push("  " + q.q + " -> " + line("listen", i, q)); });
+  L.push("3 Shadowing: " + d.shadow.lines.map(function (ln, i) { var s = w.shadow[i] || {}; return ln.line + " echo " + (s.e ? "yes" : "no") + ", shadow " + (s.s ? "yes" : "no"); }).join(" | "));
+  L.push("4 Dictation");
+  d.dictation.forEach(function (s, i) { var a = w.dict[i]; L.push("  " + (i + 1) + ". " + (a ? (a.ok ? "ok" : "WRONG") + " | typed: " + a.text : "empty") + " | target: " + s); });
+  L.push("5 Word pairs");
+  d.pairs.forEach(function (p, i) { L.push("  " + p.a + " / " + p.b + " -> " + line("pairs", i, p)); });
+  L.push("6 My mistakes");
+  c.ids.forEach(function (id) { L.push("  " + DATA.mistakes[id].label + " -> " + line("mist", id, getDefFor(c, id))); });
+  L.push("7 Speaking self-check");
+  d.speak.checks.forEach(function (ch, i) { L.push("  [" + (w.checks[i] ? "x" : " ") + "] " + ch); });
+  if (w.note) L.push("My notes: " + w.note);
+  if (w.question) L.push("Question for Stephen: " + w.question);
+  if (nx) { L.push(""); L.push(nx.text); }
+  return L.join("\n");
+}
+function getDefFor(c, id) { var m = DATA.mistakes[id]; return m.items[c.variants[id] || 0]; }
+function allProgress() {
+  var L = [];
+  L.push(P.name + " | Fluency Blocks daily practice | all progress");
+  L.push("Saved on this device. Downloaded: " + todayStr());
+  L.push("Days done: " + daysDone() + " of " + DATA.days.length + " | Streak: " + streak() + " | Mistakes fixed: " + fixedCount() + " of " + Object.keys(DATA.mistakes).length);
+  L.push(""); L.push("MY MISTAKES");
+  Object.keys(DATA.mistakes).forEach(function (id) { var m = state.mist[id]; L.push("  " + DATA.mistakes[id].label + ": " + (!m ? "not seen yet" : m.streak >= 2 ? "fixed" : m.queued ? "to drill again" : "seen " + m.seen + " time(s)")); });
+  state.log.forEach(function (l) { L.push(""); L.push("=============================="); L.push(l.report); });
+  if (state.cur && !state.cur.done) { L.push(""); L.push("=============================="); L.push("IN PROGRESS (not finished)"); L.push(report(state.cur, tally(state.cur), null)); }
+  return L.join("\n");
+}
+
+/* ---------- synthetic voice (phrases, word pairs and dictation only) ---------- */
+function speak(text) {
+  if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") { say("Audio is not available in this browser. Try Chrome, Edge or Safari."); return; }
+  try {
+    var u = new SpeechSynthesisUtterance(text); u.lang = state.voice; u.rate = state.slow ? 0.8 : 1;
+    var vs = window.speechSynthesis.getVoices() || [], v = null, i;
+    for (i = 0; i < vs.length; i++) { if (vs[i].lang === state.voice) { v = vs[i]; break; } }
+    if (!v) { for (i = 0; i < vs.length; i++) { if (vs[i].lang && vs[i].lang.indexOf("en") === 0) { v = vs[i]; break; } } }
+    if (v) u.voice = v;
+    window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+  } catch (e) { say("Audio did not start. Try Chrome, Edge or Safari."); }
+}
+function say(msg) { var s = $("#live"); if (s) s.textContent = msg; }
+
+/* ---------- dictation check ---------- */
+var NUM = { one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12" };
+function norm(s) {
+  s = String(s).toLowerCase().replace(/[‘’]/g, "'").replace(/%/g, " percent").replace(/per cent/g, "percent");
+  s = s.replace(/\bi'm\b/g, "i am").replace(/'re\b/g, " are").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will").replace(/\b(it|that|there|what)'s\b/g, "$1 is").replace(/n't\b/g, " not");
+  s = s.replace(/iz(e|es|ed|ing|ation)\b/g, "is$1").replace(/'/g, "").replace(/[^a-z0-9. ]/g, " ").replace(/\.(?!\d)/g, " ");
+  return s.split(/\s+/).filter(Boolean).map(function (w) { return NUM[w] || w; });
+}
+function lcsKeep(a, b) {
+  var n = a.length, m = b.length, T = [], i, j;
+  for (i = 0; i <= n; i++) { T.push([]); for (j = 0; j <= m; j++) T[i].push(0); }
+  for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) T[i][j] = a[i] === b[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]);
+  var keep = []; i = 0; j = 0;
+  while (i < n && j < m) { if (a[i] === b[j]) { keep.push(i); i++; j++; } else if (T[i + 1][j] >= T[i][j + 1]) i++; else j++; }
+  return keep;
+}
+function dictMarked(target, typed) {
+  var words = target.split(" "), flat = [], owner = [];
+  words.forEach(function (w, i) { norm(w).forEach(function (tk) { flat.push(tk); owner.push(i); }); });
+  var keep = lcsKeep(flat, norm(typed)), miss = {};
+  owner.forEach(function (wi, fi) { if (keep.indexOf(fi) < 0) miss[wi] = 1; });
+  return words.map(function (w, i) { return miss[i] ? '<span class="miss">' + esc(w) + "</span>" : esc(w); }).join(" ");
+}
+
+/* ---------- HTML builders ---------- */
+function frBlock(inner) { return '<details class="fr" lang="fr"><summary>Aide en français</summary>' + inner + "</details>"; }
+function recCard(id, label) {
+  var r = DATA.recordings[id];
+  return '<div class="rec"><small>Real human recording · British Council LearnEnglish · ' + esc(r.level) + '</small><b>' + esc(r.title) + '</b><a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' (new tab)</a><small>No time range exists: play the whole recording on their page.</small></div>';
+}
+function mcq(g, k, extraHead) {
+  var def = getDef(g, k), a = state.cur.work[g][k], order = shuffle(def.opts.length, g + k + state.cur.day);
+  var h = '<div class="qw" id="q-' + g + "-" + k + '">' + (extraHead || "") + '<fieldset class="q"><legend>' + esc(def.q) + '</legend><div class="opts">';
+  order.forEach(function (oi) {
+    var cls = "opt", mark = "";
+    if (a) { if (oi === 0) { cls += " ok"; mark = " ✓"; } else if (a.pick === oi) { cls += " bad"; mark = " ✗"; } }
+    h += '<button type="button" class="' + cls + '" data-act="pick" data-g="' + g + '" data-k="' + k + '" data-o="' + oi + '"' + (a ? " disabled" : "") + ">" + esc(def.opts[oi]) + mark + "</button>";
+  });
+  h += "</div>";
+  if (a) {
+    h += '<p class="fb ' + (a.ok ? "good" : "bad") + '">' + (a.ok ? "Correct. " : "Not yet. ") + "Answer: <strong>" + esc(def.opts[0]) + "</strong>" + (def.note ? " " + esc(def.note) : "") + " Say it aloud one more time.</p>";
+    if (def.fr) h += frBlock("<p>" + esc(def.fr) + "</p>");
+  }
+  return h + "</fieldset></div>";
+}
+function dictItem(i) {
+  var d = dayByN(state.cur.day), a = state.cur.work.dict[i], t = d.dictation[i];
+  var h = '<li id="dict-' + i + '"><div class="row"><button type="button" class="btn sm" data-act="speak" data-t="' + esc(t) + '">Play sentence ' + (i + 1) + '</button><span class="who">synthetic voice</span></div>';
+  h += '<label class="lab" for="dict-in-' + i + '">Type sentence ' + (i + 1) + '</label><input type="text" id="dict-in-' + i + '" autocomplete="off" autocapitalize="off" spellcheck="false" data-dict="' + i + '" value="' + esc(a ? a.text : "") + '"' + (a ? " readonly" : "") + ">";
+  if (!a) h += '<div class="row"><button type="button" class="btn sm alt" data-act="dcheck" data-i="' + i + '">Check</button></div>';
+  else h += '<p class="fb ' + (a.ok ? "good" : "bad") + '">' + (a.ok ? "Correct. " : "Not yet. ") + "Sentence: <strong>" + (a.ok ? esc(t) : dictMarked(t, a.text)) + "</strong> Read it aloud two times.</p>";
+  return h + "</li>";
+}
+function rateRow(key) {
+  var cur = state.cur.work.ratings[key], h = '<div class="rate" role="group" aria-label="Rate this section"><span>How was it?</span>';
+  ["easy", "right", "hard"].forEach(function (r) { h += '<button type="button" class="btn sm alt" data-act="rate" data-s="' + key + '" data-r="' + r + '" aria-pressed="' + (cur === r ? "true" : "false") + '">' + (r === "right" ? "Just right" : r.charAt(0).toUpperCase() + r.slice(1)) + "</button>"; });
+  return h + "</div>";
+}
+function secWrap(i, body, frExtra, timeNote) {
+  var s = DATA.sections[i];
+  return '<section class="sec" id="' + s.key + '" aria-labelledby="h-' + s.key + '"><header class="sec-h"><span class="num">' + pad(i + 1) + '</span><h3 id="h-' + s.key + '">' + esc(s.name) + '</h3><span class="mins">' + s.mins + " min</span></header><p class=\"ins\">" + esc(s.ins) + (timeNote ? " " + esc(timeNote) : "") + "</p>" + frBlock("<p>" + esc(s.fr) + "</p>" + (frExtra || "")) + body + rateRow(s.key) + "</section>";
+}
+function renderDay() {
+  var c = state.cur, d = dayByN(c.day), w = c.work, h = "";
+  h += '<div class="day-h"><p class="eyebrow">Today · ' + esc(new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })) + "</p><h2>Day " + d.n + " of " + DATA.days.length + ": " + esc(d.title) + "</h2><p>" + esc(d.focus) + " · 7 sections · 20 minutes</p></div>";
+  h += '<p class="why"><b>Why this day</b>' + esc(d.why) + "</p>";
+  if (c.outcome === "repeat") h += '<p class="note">You are doing Day ' + d.n + " again. Last time it was hard or had 6 wrong answers or more. Same day, new try.</p>";
+  if (c.outcome === "manual") h += '<p class="note">You chose this day yourself from the list of 12 days.</p>';
+  if (c.outcome === "bank") h += '<p class="note">You have finished the 12 days. Ask Stephen for new days. This is the day with your most wrong answers.</p>';
+  if (!storageOK) h += '<p class="note">This browser window cannot save your progress. Download your answers before you close it.</p>';
+  /* 1 phrases */
+  var b = '<p class="synth">Synthetic voice (your device). Not a human recording.</p><ol class="phr">', fr = "<ol>";
+  d.phrases.forEach(function (p, i) {
+    b += '<li><span class="en">' + (i + 1) + ". " + esc(p.en) + '</span><span class="row"><button type="button" class="btn sm" data-act="speak" data-t="' + esc(p.en) + '">Listen</button><label class="tick" for="said-' + i + '"><input type="checkbox" id="said-' + i + '" data-box="said" data-i="' + i + '"' + (w.said[i] ? " checked" : "") + "> Said two times</label></span></li>";
+    fr += "<li>" + esc(p.fr) + "</li>";
+  });
+  h += secWrap(0, b + "</ol>", fr + "</ol>");
+  /* 2 listening */
+  b = recCard(d.listen.rec, "Open the recording") + '<p class="ins"><strong>' + esc(d.listen.focus) + "</strong></p>";
+  d.listen.qs.forEach(function (q, i) { b += mcq("listen", i); });
+  h += secWrap(1, b, "<p>Les numéros de ligne indiquent où se trouve la réponse dans la transcription, pour vérifier après l'écoute.</p>");
+  /* 3 shadowing */
+  b = recCard(d.shadow.rec, "Open the recording and its transcript") + '<ol class="lines">';
+  d.shadow.lines.forEach(function (ln, i) {
+    var s = w.shadow[i] || {};
+    b += '<li><span class="who">' + esc(ln.line) + " · " + esc(ln.who) + '</span><span class="en">' + esc(ln.text) + '</span><span class="row"><label class="tick" for="sh-e-' + i + '"><input type="checkbox" id="sh-e-' + i + '" data-box="shadow" data-i="' + i + '" data-f="e"' + (s.e ? " checked" : "") + '> Echo, two times</label><label class="tick" for="sh-s-' + i + '"><input type="checkbox" id="sh-s-' + i + '" data-box="shadow" data-i="' + i + '" data-f="s"' + (s.s ? " checked" : "") + "> Shadow with the speaker</label></span></li>";
+  });
+  h += secWrap(2, b + "</ol>");
+  /* 4 dictation */
+  b = '<p class="synth">Synthetic voice (your device). Not a human recording.</p><ol class="dict">';
+  d.dictation.forEach(function (s, i) { b += dictItem(i); });
+  h += secWrap(3, b + "</ol>");
+  /* 5 pairs */
+  b = "";
+  d.pairs.forEach(function (p, i) {
+    b += mcq("pairs", i, '<div class="pairhead"><b>' + esc(p.a) + "</b> and <b>" + esc(p.b) + "</b><span>" + esc(p.kind) + '</span><button type="button" class="btn sm alt" data-act="speak" data-t="' + esc(p.a + ". " + p.b + ".") + '">Listen (synthetic)</button></div>');
+  });
+  h += secWrap(4, b);
+  /* 6 mistakes */
+  b = "";
+  c.ids.forEach(function (id) { b += mcq("mist", id, c.extra.indexOf(id) >= 0 ? '<span class="back">Extra drill: this one came back because it was wrong before.</span>' : ""); });
+  h += secWrap(5, b, "", c.extra.length ? "Today you have " + c.extra.length + " extra drill(s): add 1 minute." : "");
+  /* 7 speaking */
+  var sp = d.speak;
+  b = '<p class="ins"><strong>' + esc(sp.task) + '</strong></p><div class="row"><button type="button" class="btn" data-act="timer" data-secs="' + sp.secs + '" id="timer">Start the ' + sp.secs + '-second timer</button></div>';
+  b += '<p class="ins"><strong>' + (c.stretch ? "Stretch, for today: " : "Stretch, optional: ") + "</strong>" + esc(sp.stretch) + "</p>";
+  b += "<details><summary>Show a model (after you speak)</summary><p>" + esc(sp.model) + "</p></details>";
+  b += '<p class="ins"><strong>Self-check. Tick what is true.</strong></p><ul class="checks">';
+  sp.checks.forEach(function (ch, i) { b += '<li><label class="tick" for="chk-' + i + '"><input type="checkbox" id="chk-' + i + '" data-box="checks" data-i="' + i + '"' + (w.checks[i] ? " checked" : "") + "> " + esc(ch) + "</label></li>"; });
+  b += '</ul><label class="lab" for="note">Optional: write 2 or 3 sentences you said</label><textarea id="note" data-text="note">' + esc(w.note) + '</textarea><label class="lab" for="question">Optional: one question for Stephen</label><input type="text" id="question" data-text="question" value="' + esc(w.question) + '">';
+  h += secWrap(6, b);
+  $("#today").innerHTML = h;
+}
+function renderBar() {
+  var c = state.cur, t = tally(c), h = '<div class="wrap"><strong>Day ' + c.day + '</strong><ol class="ops" aria-label="Today\'s 7 sections">';
+  DATA.sections.forEach(function (s, i) { h += '<li style="flex:' + s.mins + ' 1 0"><a href="#' + s.key + '" class="' + (c.work.ratings[s.key] ? "done" : "") + '" aria-label="Section ' + (i + 1) + ", " + esc(s.name) + ", " + s.mins + " minutes" + (c.work.ratings[s.key] ? ", rated" : "") + '">' + (i + 1) + "</a></li>"; });
+  h += '</ol><span class="count">' + t.rated + " of 7 rated · 20 min</span></div>";
+  $("#bar").innerHTML = h;
+}
+function renderProgress() {
+  var total = DATA.days.length, done = {}, c = state.cur;
+  state.log.forEach(function (l) { done[l.day] = 1; });
+  var h = '<div class="stats"><div class="stat"><b>' + daysDone() + " / " + total + '</b><span>Days done</span></div><div class="stat"><b>' + streak() + '</b><span>Day streak</span></div><div class="stat"><b>' + fixedCount() + " / " + Object.keys(DATA.mistakes).length + '</b><span>Mistakes fixed</span></div></div><ol class="lane" aria-label="The 12 days">';
+  DATA.days.forEach(function (d) { var cls = (done[d.n] ? "done" : "") + (d.n === c.day ? " now" : ""); h += '<li class="' + cls + '" aria-label="Day ' + d.n + (done[d.n] ? ", done" : "") + (d.n === c.day ? ", today" : "") + '">' + d.n + "</li>"; });
+  h += '</ol><p class="lane-key">Filled = done · orange frame = today · a mistake is fixed when it is right on two different days in a row</p>';
+  $("#progress").innerHTML = h;
+}
+function renderFinish() {
+  var c = state.cur, t = tally(c), d = dayByN(c.day), h = '<section class="finish" aria-labelledby="fin-h">';
+  if (!c.done) {
+    h += '<h3 id="fin-h">Finish Day ' + c.day + "</h3><p>" + (t.rated < 7 ? "Rate all 7 sections first. You have rated " + t.rated + " of 7." : "All 7 sections are rated.") + (t.empty ? " " + t.empty + " answers are empty. Empty answers count as wrong." : "") + '</p><div class="acts noprint"><button type="button" class="btn" data-act="finish"' + (t.rated < 7 ? " disabled" : "") + ">Finish Day " + c.day + '</button><button type="button" class="btn alt" data-act="download">Download all progress (.txt)</button><button type="button" class="btn alt" data-act="print">Print or save as PDF</button></div>';
+    h += '<p>The email button appears when the day is finished. Nothing is sent automatically.</p>';
+  } else {
+    var last = state.log[state.log.length - 1], nx = state.next;
+    h += '<h3 id="fin-h">Day ' + c.day + " is done. " + (t.total - t.wrong) + " of " + t.total + " right.</h3><p>" + esc(nx ? nx.text : "") + " It opens tomorrow.</p><p><strong>Homework.</strong> " + esc(d.homework) + "</p>";
+    h += '<div class="acts noprint"><button type="button" class="btn" data-act="email">Copy today\'s answers and open an email to Stephen</button><button type="button" class="btn alt" data-act="download">Download all progress (.txt)</button><button type="button" class="btn alt" data-act="print">Print or save as PDF</button><button type="button" class="btn alt" data-act="startnext">Start the next day now</button></div>';
+    h += "<p>Nothing is sent automatically. If your email app does not open, copy the text below and send it to <a href=\"mailto:" + esc(P.teacherEmail) + '">' + esc(P.teacherEmail) + '</a>.</p><label class="lab" for="report-box">Today\'s answers</label><textarea id="report-box" readonly>' + esc(last ? last.report : "") + "</textarea>";
+  }
+  h += '<p class="status" id="live" role="status" aria-live="polite"></p><div id="all-wrap" hidden><label class="lab" for="all-box">All progress. If no file appeared, copy this text.</label><textarea id="all-box" readonly></textarea></div></section>';
+  $("#finish").innerHTML = h;
+}
+function renderPanels() {
+  var c = state.cur, done = {}, h = "";
+  state.log.forEach(function (l) { done[l.day] = (done[l.day] || 0) + 1; });
+  h += '<details class="panel" id="adapt"><summary>How this adapts</summary><ol><li><strong>Repeat.</strong> 3 sections or more rated hard, or 6 wrong answers or more: you do the same day again.</li><li><strong>Extra drill.</strong> If not, you move to the next day. Every mistake you got wrong in Section 6 comes back as an extra drill until it is right on two different days.</li><li><strong>Move up.</strong> 5 sections or more rated easy and 0 or 1 wrong answer: you move to the next day and you do the stretch speaking task.</li></ol>' + frBlock("<p>1. Répétition : 3 sections ou plus notées « hard », ou 6 erreurs ou plus : vous refaites le même jour. 2. Exercice en plus : sinon, vous passez au jour suivant, et chaque erreur de la section 6 revient jusqu'à ce qu'elle soit juste deux jours différents. 3. Niveau supérieur : 5 sections ou plus notées « easy » et 0 ou 1 erreur : jour suivant, avec la version « stretch » de l'oral. Vous pouvez toujours choisir un autre jour dans la liste des 12 jours.</p>") + "<p>The page only counts your taps and your ratings. You can always choose another day in the list below.</p></details>";
+  h += '<details class="panel" id="bank"><summary>All 12 days</summary><ol class="bank">';
+  DATA.days.forEach(function (d) {
+    var r = DATA.recordings[d.listen.rec];
+    h += '<li><span class="t">Day ' + d.n + ": " + esc(d.title) + "</span> " + (d.n === c.day ? '<span class="chip s">today</span>' : done[d.n] ? '<span class="chip g">done' + (done[d.n] > 1 ? " × " + done[d.n] : "") + "</span>" : '<span class="chip">to do</span>') + "<small>" + esc(d.focus) + "</small><small>Recording: " + esc(r.title) + " (" + esc(r.level) + ")</small>" + (d.n === c.day ? "" : '<button type="button" class="btn sm alt noprint" data-act="openday" data-n="' + d.n + '">Open Day ' + d.n + " today</button>") + "</li>";
+  });
+  h += "</ol></details>";
+  h += '<details class="panel" id="mine"><summary>My 12 recorded mistakes</summary><ul>';
+  Object.keys(DATA.mistakes).forEach(function (id) { var m = state.mist[id]; h += "<li>" + esc(DATA.mistakes[id].label) + " " + (!m ? '<span class="chip">not seen yet</span>' : m.streak >= 2 ? '<span class="chip g">fixed</span>' : m.queued ? '<span class="chip s">to drill again</span>' : '<span class="chip">right 1 day, 1 more to fix</span>') + "</li>"; });
+  h += "</ul></details>";
+  h += '<details class="panel" id="recs"><summary>The 6 real recordings</summary><p>Human voices, on the British Council LearnEnglish pages. Each link opens in a new tab. There is no time range: play the whole recording.</p><ul>';
+  Object.keys(DATA.recordings).forEach(function (id) {
+    var r = DATA.recordings[id], used = DATA.days.filter(function (d) { return d.listen.rec === id || d.shadow.rec === id; }).map(function (d) { return d.n; });
+    h += '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + " (" + esc(r.level) + ")</a> · Days " + used.join(", ") + "</li>";
+  });
+  h += '</ul><p>Your class cahier of 3 December: <a href="' + esc(P.cahier) + '" target="_blank" rel="noopener noreferrer">Precise Words: Articles, Plurals and Client Calls</a>.</p></details>';
+  h += '<details class="panel noprint" id="voice"><summary>Synthetic voice, speed and reset</summary><p>The synthetic voice is your device\'s voice. It is used only in Sections 1, 4 and 5. Shadowing always uses the human recordings.</p><div class="acts"><button type="button" class="btn sm alt" data-act="voice" data-v="en-GB" aria-pressed="' + (state.voice === "en-GB") + '">British voice</button><button type="button" class="btn sm alt" data-act="voice" data-v="en-US" aria-pressed="' + (state.voice === "en-US") + '">American voice</button><button type="button" class="btn sm alt" data-act="speed" data-v="slow" aria-pressed="' + (!!state.slow) + '">Slow</button><button type="button" class="btn sm alt" data-act="speed" data-v="normal" aria-pressed="' + (!state.slow) + '">Normal speed</button></div><div class="acts"><button type="button" class="btn sm warn" data-act="reset">Erase all my progress on this device</button></div></details>';
+  h += '<details class="panel" id="method"><summary>How we work in class</summary><ul><li>Camera off: to train your ear, as on the phone.</li><li>Camera on: for pronunciation. We see the mouth.</li><li>1 hour = 10 to 15 minutes of free conversation, about 30 minutes of lesson, about 15 minutes of review.</li><li>This page is the work between classes: essential phrases, listening, shadowing, personalised practice, adaptation.</li></ul>' + frBlock("<p>Caméra éteinte : pour entraîner votre oreille, comme au téléphone. Caméra allumée : pour la prononciation, on voit la bouche. 1 heure = 10 à 15 minutes de conversation libre, environ 30 minutes de leçon, environ 15 minutes de révision.</p>") + "</details>";
+  h += '<details class="panel" id="version"><summary>Version and changes</summary><p><strong>Version ' + esc(DATA.version.number) + " · " + esc(DATA.version.date) + "</strong></p><ul>";
+  DATA.version.changes.forEach(function (x) { h += "<li>" + esc(x) + "</li>"; });
+  h += "</ul></details>";
+  h += '<details class="panel" id="privacy"><summary>Privacy</summary><p>Your answers and notes stay only on this device, in this browser. Nothing is sent anywhere. An email goes to Stephen only if you press the button and send it yourself.</p>' + frBlock("<p>Vos réponses et vos notes restent uniquement sur cet appareil, dans ce navigateur. Rien n'est envoyé. Un e-mail part vers Stephen seulement si vous appuyez sur le bouton et l'envoyez vous-même.</p>") + "</details>";
+  $("#panels").innerHTML = h;
+}
+function renderHead() {
+  $("#goal").textContent = P.goal;
+  $("#meta").innerHTML = "<li>Level: " + esc(P.level) + "</li><li>Focus: " + esc(P.weak) + "</li>";
+  $("#foot").innerHTML = "<p>Fluency Blocks · Stephen J. Blackman · " + esc(P.name) + "'s daily practice, version " + esc(DATA.version.number) + ", " + esc(DATA.version.date) + " · Recordings: British Council LearnEnglish, played on their own pages · Your answers stay on this device.</p>";
+}
+function renderAll() { rollover(); renderHead(); renderBar(); renderProgress(); renderDay(); renderFinish(); renderPanels(); }
+
+/* ---------- actions ---------- */
+function copyText(txt, boxSel) {
+  var ok = false;
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).catch(function () {}); ok = true; } } catch (e) { ok = false; }
+  if (!ok) { try { var b = $(boxSel); if (b) { b.focus(); b.select(); ok = document.execCommand("copy"); } } catch (e2) { ok = false; } }
+  return ok;
+}
+function emailDay() {
+  var last = state.log[state.log.length - 1]; if (!last) return;
+  var ok = copyText(last.report, "#report-box"), body = last.report;
+  if (body.length > 1500) body = body.slice(0, 1500) + "\n[The full text is copied. Paste it here.]";
+  var href = "mailto:" + P.teacherEmail + "?subject=" + encodeURIComponent(P.name + " | Day " + last.day + " | " + last.date) + "&body=" + encodeURIComponent(body);
+  try { var a = document.createElement("a"); a.href = href; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
+  say((ok ? "Copied. " : "Copy did not work: select the text below. ") + "Your email app should open with the message. Check it, then press Send yourself. If no email opens, paste the text into an email to " + P.teacherEmail + ".");
+}
+function downloadAll() {
+  var txt = allProgress();
+  try { var b = new Blob([txt], { type: "text/plain;charset=utf-8" }), u = URL.createObjectURL(b), a = document.createElement("a"); a.href = u; a.download = "wassim-progress-" + todayStr() + ".txt"; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 3000); } catch (e) {}
+  var w = $("#all-wrap"), box = $("#all-box"); if (w && box) { box.value = txt; w.hidden = false; }
+  say("Download started. If no file appears, copy the text in the box below.");
+}
+function startTimer(btn) {
+  if (timerId) { clearInterval(timerId); timerId = null; btn.textContent = "Start the " + btn.getAttribute("data-secs") + "-second timer"; return; }
+  var left = parseInt(btn.getAttribute("data-secs"), 10);
+  btn.textContent = left + " seconds left. Speak now. (Tap to stop)";
+  timerId = setInterval(function () {
+    left--; var b = $("#timer");
+    if (!b) { clearInterval(timerId); timerId = null; return; }
+    if (left <= 0) { clearInterval(timerId); timerId = null; b.textContent = "Time. Now tick the self-check. (Tap to start again)"; }
+    else b.textContent = left + " seconds left. Speak now. (Tap to stop)";
+  }, 1000);
+}
+function twoStep(btn, msg) { if (btn.getAttribute("data-armed") === "1") return true; btn.setAttribute("data-armed", "1"); btn.textContent = msg; return false; }
+function hasWork(c) { var w = c.work; return !c.done && (Object.keys(w.ratings).length || Object.keys(w.listen).length || Object.keys(w.dict).length || Object.keys(w.pairs).length || Object.keys(w.mist).length); }
+document.addEventListener("click", function (ev) {
+  var el = ev.target.closest ? ev.target.closest("[data-act]") : null; if (!el) return;
+  var act = el.getAttribute("data-act"), c = state.cur, w = c.work;
+  if (act === "speak") { speak(el.getAttribute("data-t")); }
+  else if (act === "pick") {
+    var g = el.getAttribute("data-g"), k = el.getAttribute("data-k"), o = parseInt(el.getAttribute("data-o"), 10);
+    if (c.done || w[g][k]) return;
+    w[g][k] = { pick: o, ok: o === 0 }; save();
+    var head = "", old = document.getElementById("q-" + g + "-" + k), ph = old.querySelector(".pairhead, .back");
+    if (ph) head = ph.outerHTML;
+    old.outerHTML = mcq(g, k, head); renderBar(); renderFinish();
+  }
+  else if (act === "dcheck") {
+    var i = el.getAttribute("data-i"), inp = document.getElementById("dict-in-" + i), txt = inp.value.trim();
+    if (c.done) return;
+    if (!txt) { inp.focus(); return; }
+    var target = dayByN(c.day).dictation[i];
+    w.dict[i] = { text: txt, ok: norm(txt).join(" ") === norm(target).join(" ") }; save();
+    document.getElementById("dict-" + i).outerHTML = dictItem(i); renderFinish();
+  }
+  else if (act === "rate") {
+    if (c.done) return;
+    w.ratings[el.getAttribute("data-s")] = el.getAttribute("data-r"); save();
+    var sibs = el.parentNode.querySelectorAll("[data-act=rate]"); for (var j = 0; j < sibs.length; j++) sibs[j].setAttribute("aria-pressed", sibs[j] === el ? "true" : "false");
+    renderBar(); renderFinish();
+  }
+  else if (act === "timer") { startTimer(el); }
+  else if (act === "finish") { finishDay(); }
+  else if (act === "email") { emailDay(); }
+  else if (act === "download") { downloadAll(); }
+  else if (act === "print") { try { window.print(); } catch (e) {} say("If nothing happens, use the Print menu of your browser."); }
+  else if (act === "startnext") { if (state.next) { startNext(); renderAll(); window.scrollTo(0, 0); } }
+  else if (act === "openday") {
+    if (hasWork(c) && !twoStep(el, "Tap again to switch. Today's unfinished answers will be erased.")) return;
+    state.cur = newCur(parseInt(el.getAttribute("data-n"), 10), queued(), false, "manual"); state.next = null; save(); renderAll(); window.scrollTo(0, 0);
+  }
+  else if (act === "voice") { state.voice = el.getAttribute("data-v"); save(); renderPanels(); $("#voice").open = true; }
+  else if (act === "speed") { state.slow = el.getAttribute("data-v") === "slow"; save(); renderPanels(); $("#voice").open = true; }
+  else if (act === "reset") {
+    if (!twoStep(el, "Tap again to erase everything. This cannot be undone.")) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    mem = null; state = fresh(); renderAll(); window.scrollTo(0, 0);
+  }
+});
+document.addEventListener("change", function (ev) {
+  var el = ev.target, w = state.cur.work, box = el.getAttribute && el.getAttribute("data-box");
+  if (!box) return;
+  var i = el.getAttribute("data-i");
+  if (box === "shadow") { w.shadow[i] = w.shadow[i] || {}; w.shadow[i][el.getAttribute("data-f")] = el.checked; }
+  else { w[box][i] = el.checked; }
+  save();
+});
+document.addEventListener("input", function (ev) {
+  var el = ev.target, t = el.getAttribute && el.getAttribute("data-text");
+  if (t) { state.cur.work[t] = el.value; save(); }
+});
+document.addEventListener("keydown", function (ev) {
+  var el = ev.target; if (ev.key === "Enter" && el.getAttribute && el.getAttribute("data-dict") !== null && !el.readOnly) { var b = document.querySelector('[data-act=dcheck][data-i="' + el.getAttribute("data-dict") + '"]'); if (b) b.click(); }
+});
+function fresh() { return { v: 2, voice: "en-GB", slow: true, cur: null, next: null, mist: {}, log: [] }; }
+state = load();
+if (!state || state.v !== 2 || !state.log) state = fresh();
+if (state.cur && !dayByN(state.cur.day)) state.cur = null;
+if ("speechSynthesis" in window) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
+renderAll();
+})();
+</script>
+</body>
+</html>
