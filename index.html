@@ -4,133 +4,215 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
-<title>Wassim Daily Practice</title>
+<title>Wassim · Pratique quotidienne · Fluency Blocks</title>
 <style>
-/* Layout idea: one reading column. Each day is drawn as a small production schedule: 7 operations, 20 minutes. */
-:root{--ink:#10202E;--paper:#EEF2F1;--card:#FFFFFF;--line:#C9D3D5;--muted:#445561;--plan:#0A5C6B;--plan-soft:#DCEDEF;--signal:#A8400A;--signal-soft:#FBE9DD;--good:#17663E;--good-soft:#DDF1E5;--bad:#A3231A;--bad-soft:#FADFDC;--sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;color-scheme:light}
+/* Fluency Blocks · Wassim daily practice · v3 — warm editorial workbook */
+:root{
+--ink:#121A2B;--ink2:#1C2740;--paper:#F7F3EB;--card:#FFFFFF;--line:#E6DCCB;--line2:#D6C9B2;
+--muted:#59636F;--brand:#0F5A66;--brand2:#137F82;--brandsoft:#E3F1F1;
+--accent:#B8451F;--accentsoft:#FBEDE4;--gold:#A9822B;--goldsoft:#FBF3DF;
+--good:#15643A;--goodsoft:#E6F4EA;--bad:#9B1C3A;--badsoft:#FBE7EC;
+--serif:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;
+--sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+color-scheme:light}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-a{color:var(--plan)}
-:focus-visible{outline:3px solid var(--signal);outline-offset:2px;border-radius:4px}
-.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:8px 12px;z-index:20}
-.skip:focus{left:8px;top:8px}
-.wrap{max-width:780px;margin:0 auto;padding:0 16px}
-.top{background:var(--ink);color:#fff;padding:22px 0 20px}
-.top .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#A9C9CF;margin:0 0 6px}
-.top h1{font-size:30px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
-.goal{margin:0;max-width:62ch;color:#E4ECEE}
-.goal b{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#F3B58E;display:block;margin-bottom:2px}
-.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:13px;color:#C7D6DA}
-.bar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-top:8px;padding-bottom:8px}
-.bar strong{font-size:15px}
-.bar .count{font-family:var(--mono);font-size:12px;color:var(--muted)}
-.ops{display:flex;gap:3px;flex:1 1 260px;min-width:220px;margin:0;padding:0;list-style:none}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;
+background:radial-gradient(1100px 520px at 50% -220px,#E8F0EE 0,rgba(232,240,238,0) 62%),var(--paper)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+a{color:var(--brand);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:40;border-radius:0 0 8px 0}
+.skip:focus{left:0;top:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+/* header */
+.top{position:relative;overflow:hidden;color:#F4EFE6;
+background:linear-gradient(160deg,#0B1524 0%,#12303A 55%,#0F4A4E 100%);padding:34px 0 30px}
+.top::after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;
+background:radial-gradient(circle at 35% 35%,rgba(200,160,90,.34),rgba(200,160,90,0) 70%);pointer-events:none}
+.top .wrap{position:relative;z-index:1}
+.top .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#9FC6C4;margin:0 0 10px}
+.top h1{font-family:var(--serif);font-size:38px;line-height:1.08;margin:0 0 12px;letter-spacing:-.015em;text-wrap:balance;color:#FFFDF8}
+.lede{margin:0 0 16px;max-width:52ch;color:#D8E4E2;font-size:16.5px}
+.goal{margin:0;max-width:60ch;color:#E8EFEC;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.goal b{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E9C58F;display:block;margin-bottom:4px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.meta li{font-size:13px;color:#CFE0DE;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.05)}
+
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-top:9px;padding-bottom:9px}
+.bar strong{font-family:var(--serif);font-size:16px}
+.bar .count{font-size:12px;color:var(--muted)}
+.ops{display:flex;gap:5px;flex:1 1 240px;min-width:200px;margin:0;padding:0;list-style:none}
 .ops li{min-width:0}
-.ops a{display:block;height:26px;border:1px solid var(--plan);background:var(--card);color:var(--plan);font-family:var(--mono);font-size:12px;line-height:24px;text-align:center;text-decoration:none;border-radius:3px}
-.ops a.done{background:var(--plan);color:#fff}
-main{padding:22px 0 10px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
-.stat b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.lane{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:0 0 6px;padding:0;list-style:none}
-.lane li{height:34px;border:1px solid var(--line);background:var(--card);border-radius:3px;font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
-.lane li.done{background:var(--plan);border-color:var(--plan);color:#fff}
-.lane li.now{border:2px solid var(--signal);color:var(--signal);font-weight:700}
-.lane-key{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 22px}
-.day-h{border-left:6px solid var(--signal);padding:2px 0 2px 14px;margin:0 0 14px}
-.day-h .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);margin:0}
-.day-h h2{font-size:26px;line-height:1.2;margin:2px 0 6px;text-wrap:balance}
-.day-h p{margin:0;max-width:65ch}
-.why{background:var(--signal-soft);border-radius:6px;padding:12px 14px;margin:0 0 16px;max-width:none}
-.why b{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);display:block}
-.note{background:var(--plan-soft);border-radius:6px;padding:10px 14px;margin:0 0 16px}
-.sec{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 14px;scroll-margin-top:60px}
-.sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
-.sec-h .num{font-family:var(--mono);font-size:13px;color:#fff;background:var(--plan);border-radius:3px;padding:1px 7px}
-.sec-h h3{font-size:20px;margin:0;flex:1 1 auto}
-.sec-h .mins{font-family:var(--mono);font-size:13px;color:var(--muted)}
-.ins{margin:0 0 8px;max-width:65ch}
-.synth{font-family:var(--mono);font-size:12px;color:var(--signal);margin:0 0 10px}
+.ops a{display:block;height:30px;border:1px solid var(--line2);background:var(--card);color:var(--muted);font-family:var(--mono);font-size:12px;line-height:28px;text-align:center;text-decoration:none;border-radius:8px;transition:background .15s,border-color .15s}
+.ops a.done{background:var(--brand);border-color:var(--brand);color:#fff}
+.ops a:hover{border-color:var(--brand)}
+
+main{padding:26px 0 8px}
+
+/* progress */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(18,26,43,.04)}
+.stat b{display:block;font-family:var(--serif);font-size:27px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lane{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin:0 0 8px;padding:0;list-style:none}
+.lane li{height:36px;border:1px solid var(--line);background:var(--card);border-radius:9px;font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.lane li.done{background:var(--brand);border-color:var(--brand);color:#fff}
+.lane li.now{border:2px solid var(--accent);color:var(--accent);font-weight:700;background:#FFF8F2}
+.lane-key{font-size:12.5px;color:var(--muted);margin:0 0 24px}
+
+/* day header */
+.day-h{margin:0 0 14px}
+.day-h .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.day-h h2{font-family:var(--serif);font-size:31px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.day-h p{margin:0;color:var(--muted);max-width:64ch}
+.day-h p b{color:var(--ink)}
+.moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0 18px;padding:0;list-style:none}
+.moves li{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 9px;font-size:12px;line-height:1.3;color:var(--muted)}
+.moves li b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--line2);margin-bottom:2px}
+.moves li.on{background:var(--brandsoft);border-color:var(--brand);color:var(--ink)}
+.moves li.on b{color:var(--brand)}
+
+.why{background:linear-gradient(180deg,#FFF9EF,#FDF4E4);border:1px solid #EFE0C4;border-left:5px solid var(--gold);border-radius:12px;padding:13px 15px;margin:0 0 16px;max-width:none;color:#3F3A2E}
+.why b{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:4px}
+.why .fr-line{display:block;margin-top:6px;color:#5C5343;font-size:15.5px}
+.note{background:var(--brandsoft);border:1px solid #CBE3E3;border-radius:12px;padding:12px 15px;margin:0 0 16px;color:#0D4A52}
+
+/* sections */
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;margin:0 0 16px;box-shadow:0 1px 3px rgba(18,26,43,.05);scroll-margin-top:64px}
+.sec-h{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin:0 0 10px}
+.sec-h .num{font-family:var(--mono);font-size:13px;color:#fff;background:linear-gradient(160deg,var(--brand),var(--brand2));border-radius:9px;padding:3px 9px;line-height:1.4}
+.sec-h h3{font-family:var(--serif);font-size:21px;margin:0;flex:1 1 auto;line-height:1.2}
+.sec-h .mins{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.ins{margin:0 0 6px;max-width:66ch}
+.ins-fr{margin:0 0 12px;max-width:66ch;color:var(--ink);font-size:16.5px}
+.ins-fr + .ins{color:var(--muted);font-size:15.5px}
+.synth{font-family:var(--mono);font-size:11.5px;color:var(--accent);margin:0 0 10px;letter-spacing:.02em}
 details{margin:0 0 10px}
-summary{cursor:pointer;color:var(--plan);font-weight:600;padding:4px 0}
-details.fr{border-left:3px solid var(--line);padding-left:10px}
-details.fr p,details.fr ol{margin:4px 0;color:var(--muted)}
-.btn{font:inherit;font-weight:600;border:1px solid var(--plan);background:var(--plan);color:#fff;border-radius:6px;padding:9px 14px;min-height:44px;cursor:pointer}
-.btn.alt{background:var(--card);color:var(--plan)}
-.btn.sm{padding:6px 12px;min-height:38px;font-size:15px}
+summary{cursor:pointer;color:var(--brand);font-weight:600;padding:5px 0}
+details.fr{border-left:3px solid var(--line2);padding-left:12px;margin:10px 0}
+details.fr p,details.fr ol{margin:5px 0;color:var(--muted)}
+
+/* buttons */
+.btn{font:inherit;font-weight:600;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:11px;padding:11px 16px;min-height:46px;cursor:pointer;transition:transform .08s ease,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:var(--card);color:var(--brand)}
+.btn.sm{padding:7px 13px;min-height:40px;font-size:15px;border-radius:999px}
 .btn.warn{border-color:var(--bad);background:var(--card);color:var(--bad)}
-.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 .btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.phr,.lines,.dict{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:10px}
-.phr li,.lines li,.dict li{border-top:1px solid var(--line);padding-top:10px}
-.en{display:block;font-size:18px;font-weight:600}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}
-.tick{display:inline-flex;align-items:center;gap:6px;font-size:15px;min-height:38px}
-.tick input{width:20px;height:20px;accent-color:var(--plan)}
-.rec{border:1px solid var(--plan);border-radius:6px;padding:10px 12px;margin:0 0 12px;background:var(--plan-soft)}
-.rec b{display:block}
-.rec small{font-family:var(--mono);font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
-.who{font-family:var(--mono);font-size:12px;color:var(--muted);display:block}
-.qw{border-top:1px solid var(--line);padding:12px 0 4px}
+
+/* content lists */
+.phr,.lines,.dict{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:12px}
+.phr li,.lines li,.dict li{border-top:1px solid var(--line);padding-top:12px}
+.phr li:first-child,.lines li:first-child,.dict li:first-child{border-top:0;padding-top:0}
+.en{display:block;font-size:18.5px;font-weight:600;line-height:1.4}
+.phr .fr-line{display:block;color:var(--muted);font-size:15.5px;margin-top:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px}
+.tick{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:40px;color:var(--muted)}
+.tick input{width:20px;height:20px;accent-color:var(--brand)}
+
+/* real recording card */
+.rec{border:1px solid #CDE4E4;border-radius:14px;padding:13px 15px;margin:0 0 14px;background:linear-gradient(180deg,#F2FAFA,#EAF5F5)}
+.rec b{display:block;font-family:var(--serif);font-size:18px;margin:2px 0 6px}
+.rec small{font-size:12px;color:var(--muted);display:block}
+.rec audio{width:100%;margin:8px 0 6px}
+.rec a{font-weight:600}
+
+/* questions */
+.qw{border-top:1px solid var(--line);padding:14px 0 6px}
+.qw:first-of-type{border-top:0;padding-top:2px}
 fieldset.q{border:0;margin:0;padding:0;min-width:0}
-fieldset.q legend{font-weight:600;padding:0;margin-bottom:8px}
-.pairhead{font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:6px}
+fieldset.q legend{font-weight:600;padding:0;margin-bottom:9px;font-size:16.5px}
+.pairhead{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:8px}
 .pairhead b{color:var(--ink);font-size:15px}
-.pairhead .btn{font-family:var(--sans)}
 .opts{display:grid;gap:8px}
-.opt{font:inherit;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:10px 12px;min-height:44px;cursor:pointer}
-.opt:hover:not(:disabled){border-color:var(--plan)}
-.opt.ok{border-color:var(--good);background:var(--good-soft);color:var(--ink);font-weight:600}
-.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt{font:inherit;text-align:left;border:1px solid var(--line2);background:#FFFDF9;color:var(--ink);border-radius:11px;padding:11px 13px;min-height:46px;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--brand);background:#F7FCFC}
+.opt.ok{border-color:var(--good);background:var(--goodsoft);font-weight:600}
+.opt.bad{border-color:var(--bad);background:var(--badsoft)}
 .opt:disabled{cursor:default;color:var(--ink);opacity:1}
-.fb{margin:8px 0 4px;padding:8px 10px;border-radius:6px}
-.fb.good{background:var(--good-soft);color:var(--good)}
-.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.fb{margin:10px 0 4px;padding:10px 12px;border-radius:10px;font-size:15.5px}
+.fb.good{background:var(--goodsoft);color:#0F4A2C}
+.fb.bad{background:var(--badsoft);color:#7A1630}
 .fb strong{color:var(--ink)}
-.back{font-family:var(--mono);font-size:12px;color:var(--signal);display:block;margin-bottom:6px}
-input[type=text],textarea{font:inherit;width:100%;border:1px solid var(--muted);border-radius:6px;padding:10px;background:#fff;color:var(--ink)}
-textarea{min-height:96px;resize:vertical}
-label.lab{display:block;font-weight:600;margin:10px 0 4px}
-.miss{background:var(--bad-soft);border-radius:3px;padding:0 3px;text-decoration:underline}
-.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:2px solid var(--ink);margin-top:14px;padding-top:12px}
-.rate span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+.back{font-size:12px;color:var(--accent);display:block;margin-bottom:6px;font-family:var(--mono)}
+input[type=text],textarea{font:inherit;width:100%;border:1px solid var(--line2);border-radius:11px;padding:12px;background:#FFFDF9;color:var(--ink)}
+input[type=text]:focus,textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(15,90,102,.12)}
+textarea{min-height:104px;resize:vertical}
+label.lab{display:block;font-weight:600;margin:12px 0 5px}
+.miss{background:var(--badsoft);border-radius:4px;padding:0 3px;text-decoration:underline;text-decoration-color:var(--bad)}
+
+/* rating */
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px dashed var(--line2);margin-top:16px;padding-top:12px}
+.rate span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
 .checks{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}
-.finish{background:var(--ink);color:#fff;border-radius:8px;padding:16px;margin:0 0 22px}
-.finish h3{margin:0 0 6px;font-size:20px}
-.finish p{margin:0 0 10px;color:#E4ECEE}
-.finish .btn{border-color:#fff}
-.finish .btn.alt{background:transparent;color:#fff}
-.finish textarea{margin-top:8px;font-family:var(--mono);font-size:13px;min-height:150px}
-.finish a{color:#F3B58E}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
-.status{font-family:var(--mono);font-size:13px;min-height:1.4em;color:#F3B58E}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 16px;margin:0 0 10px}
-.panel>summary{font-size:18px;color:var(--ink);padding:10px 0}
-.panel ol,.panel ul{padding-left:20px;margin:6px 0 12px}
-.panel li{margin-bottom:6px}
+
+/* finish */
+.finish{background:linear-gradient(160deg,#12203A,#0F3F48);color:#F2F6F4;border-radius:18px;padding:20px;margin:4px 0 22px;box-shadow:0 6px 20px rgba(18,32,58,.16)}
+.finish h3{font-family:var(--serif);margin:0 0 8px;font-size:23px;color:#FFFDF8}
+.finish p{margin:0 0 12px;color:#D5E2DF}
+.finish .btn{border-color:#E9C58F;background:#E9C58F;color:#1A2233}
+.finish .btn.alt{background:transparent;color:#FFFDF8;border-color:rgba(255,255,255,.45)}
+.finish textarea{margin-top:8px;font-family:var(--mono);font-size:12.5px;min-height:150px;background:#0D1626;color:#E6EEF2;border-color:#2A3A55}
+.finish a{color:#F3CFA0}
+.acts{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 10px}
+.status{font-size:13px;min-height:1.4em;color:#F3CFA0}
+
+/* panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2px 18px;margin:0 0 12px}
+.panel>summary{font-size:17px;color:var(--ink);padding:13px 0;font-family:var(--serif)}
+.panel ol,.panel ul{padding-left:20px;margin:6px 0 14px}
+.panel li{margin-bottom:7px}
 .bank{list-style:none!important;padding:0!important}
-.bank li{border-top:1px solid var(--line);padding:10px 0}
+.bank li{border-top:1px solid var(--line);padding:12px 0}
+.bank li:first-child{border-top:0}
 .bank .t{font-weight:700}
-.bank small{display:block;color:var(--muted)}
-.chip{font-family:var(--mono);font-size:11px;border-radius:3px;padding:1px 6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.chip.g{border-color:var(--good);color:var(--good);background:var(--good-soft)}
-.chip.s{border-color:var(--signal);color:var(--signal);background:var(--signal-soft)}
-footer{padding:14px 0 40px;color:var(--muted);font-size:14px}
-@media (max-width:520px){body{font-size:16px}.top h1{font-size:25px}.lane{grid-template-columns:repeat(6,minmax(0,1fr))}.stat b{font-size:20px}.day-h h2{font-size:22px}}
-@media print{.bar,.noprint,.btn,.skip{display:none!important}body{background:#fff;font-size:12pt}.top{background:#fff;color:#000;padding:0 0 8px}.top .eyebrow,.goal,.goal b,.meta{color:#000}.sec,.panel,.stat{break-inside:avoid;border-color:#888}.finish{background:#fff;color:#000;border:1px solid #888}.finish p{color:#000}a{color:#000}}
+.bank small{display:block;color:var(--muted);font-size:13px}
+.chip{font-family:var(--mono);font-size:10.5px;border-radius:999px;padding:2px 8px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.chip.g{border-color:var(--good);color:var(--good);background:var(--goodsoft)}
+.chip.s{border-color:var(--accent);color:var(--accent);background:var(--accentsoft)}
+footer{padding:18px 0 44px;color:var(--muted);font-size:13.5px}
+
+
+.moves li .mv-en{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.02em;margin-top:1px}
+.ins-fr{margin:0 0 6px}
+.ins-fr + .ins{color:var(--muted);font-size:15px;margin:0 0 12px}
+
+@media (max-width:560px){
+body{font-size:16px}
+.top{padding:26px 0 24px}.top h1{font-size:29px}.lede{font-size:15.5px}
+.day-h h2{font-size:25px}
+.moves{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lane{grid-template-columns:repeat(7,minmax(0,1fr))}
+.stat b{font-size:22px}.stat{padding:12px}
+.sec{padding:16px 14px 12px;border-radius:14px}
+.en{font-size:17.5px}
+}
+@media print{
+.bar,.noprint,.btn,.skip{display:none!important}
+body{background:#fff;font-size:11.5pt;color:#000}
+.top{background:#fff;color:#000;padding:0 0 10px}.top h1,.top .eyebrow,.goal,.goal b,.meta li,.lede{color:#000}
+.goal,.meta li{border-color:#999;background:#fff}
+.sec,.panel,.stat,.finish{break-inside:avoid;box-shadow:none}
+.finish{background:#fff;color:#000;border:1px solid #999}.finish h3,.finish p{color:#000}
+a{color:#000}
+}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#today">Skip to today's practice</a>
 <header class="top">
 <div class="wrap">
-<p class="eyebrow">Fluency Blocks · Daily practice · Version 2 of your cahier</p>
-<h1 id="hello">Wassim, 20 minutes a day</h1>
-<p class="goal"><b>Your goal</b><span id="goal"></span></p>
+<p class="eyebrow">Fluency Blocks · Pratique quotidienne</p>
+<h1 id="hello">Wassim, 20 minutes par jour</h1>
+<p class="lede">Un bloc utile, une écoute, une phrase que vous dites vraiment. / One useful block, one recording, one sentence you really say.</p>
+<p class="goal"><b>Votre objectif / Your goal</b><span id="goal"></span></p>
 <ul class="meta" id="meta"></ul>
 </div>
 </header>
@@ -161,9 +243,11 @@ footer{padding:14px 0 40px;color:var(--muted);font-size:14px}
    ===================================================================== */
 const DATA = {
   version: {
-    number: "2.0",
-    date: "4 Dec 2026",
+    number: "3.0",
+    date: "28 Dec 2026",
     changes: [
+      "28 Dec 2026 · v3.0 · New Day 1 from tonight's lesson (reporting a delay and the next check), with the real ELLLO recording from the class. New drills from Stephen's corrections: by/for, check the totals, I'll check, question order, feedback.",
+      "28 Dec 2026 · v3.0 · New design, French instructions first with English underneath, and the four Fluency Blocks moves shown on every day.",
       "4 Dec 2026 · v2.0 · Your class cahier of 3 Dec (Precise Words: Articles, Plurals and Client Calls) becomes a daily practice page: 12 days, 20 minutes a day.",
       "4 Dec 2026 · Profile taken from Stephen's card of 4 Dec 2026. Level: B2 (CDL A2+, cahiers A2-B1).",
       "4 Dec 2026 · 6 real British Council recordings linked. You play the whole recording on their page. There are no time ranges.",
@@ -180,9 +264,9 @@ const DATA = {
   },
   profile: {
     name: "Wassim",
-    level: "B2 (Stephen: CDL A2+, cahiers A2-B1)",
-    goal: "Join a top consulting firm or a US tech company: better accent, precise vocabulary, clear, structured, concise delivery.",
-    weak: "Irregular pasts and tense choice in narration; precision of business phrasing.",
+    level: "Niveau B2",
+    goal: "Rejoindre un grand cabinet de conseil ou une entreprise tech américaine : meilleur accent, vocabulaire précis, un discours clair, structuré et concis. / Join a top consulting firm or a US tech company.",
+    weak: "Priorité : les verbes irréguliers, le choix des temps dans un récit, la précision du vocabulaire métier. / Irregular pasts, tense choice, precise business words.",
     address: "vous",
     cahier: "https://wassim-articles-and-plurals.netlify.app/",
     teacherEmail: "stephen.b.lecercledeslangues@gmail.com"
@@ -193,28 +277,29 @@ const DATA = {
     mars: { title: "A student discussion", level: "B1", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b1/student-discussion" },
     party: { title: "Office party planning", level: "B2", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b2/office-party-planning" },
     news: { title: "Business news", level: "B2", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b2/business-news" },
-    rumours: { title: "Talking about rumours", level: "B2", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b2/talking-about-rumours" }
+    rumours: { title: "Talking about rumours", level: "B2", url: "https://learnenglish.britishcouncil.org/free-resources/listening/b2/talking-about-rumours" },
+    will: { title: "The next soccer game", level: "A2", url: "https://elllo.org/book/A2/A2-04-Will.html", mp3: "https://elllo.org/Audio/SoundGrammar/A2-Audio4x/A2-04-4-Will-Game.mp3", source: "ELLLO" }
   },
   sections: [
-    { key: "s1", name: "Essential phrases", mins: 3,
-      ins: "Section 1, 3 minutes. Tap Listen, then say each phrase aloud two times. Tick it when you have said it.",
-      fr: "Section 1, 3 minutes. Touchez « Listen », écoutez, puis dites chaque phrase à voix haute deux fois. Cochez quand c'est fait. C'est une voix synthétique (celle de votre appareil), pas un enregistrement humain." },
-    { key: "s2", name: "Listening", mins: 4,
-      ins: "Section 2, 4 minutes. Open the recording in a new tab. Play the whole recording one time, without the text. Then answer the 3 questions here. Say your answer aloud before you tap.",
-      fr: "Section 2, 4 minutes. Ouvrez l'enregistrement dans un nouvel onglet. Écoutez tout l'enregistrement une fois, sans le texte. Puis répondez aux 3 questions ici. Dites votre réponse à voix haute avant de choisir." },
-    { key: "s3", name: "Echo and shadowing", mins: 4,
-      ins: "Section 3, 4 minutes. Human recording only. Play the recording again with the transcript open on the British Council page. For each line below: 1) Echo: listen, pause, repeat word for word, two times. 2) Shadow: play it again and speak at the same time as the speaker.",
-      fr: "Section 3, 4 minutes. Enregistrement humain uniquement. Relancez l'enregistrement avec la transcription ouverte sur la page du British Council. Pour chaque ligne : 1) Echo : écoutez, mettez sur pause, répétez mot pour mot, deux fois. 2) Shadowing : relancez et parlez en même temps que la personne. Le numéro de ligne est le numéro du tour de parole dans la transcription, compté depuis le haut." },
-    { key: "s4", name: "Dictation", mins: 3,
-      ins: "Section 4, 3 minutes. Tap Play, listen (3 times maximum), type the sentence, then tap Check.",
-      fr: "Section 4, 3 minutes. Voix synthétique. Touchez « Play », écoutez (3 fois maximum), écrivez la phrase, puis touchez « Check »." },
-    { key: "s5", name: "Word pairs", mins: 2,
+    { key: "s1", name: "Phrases essentielles · Essential phrases", mins: 3,
+      ins: "Section 1, 3 minutes. Tap Écouter, then say each phrase aloud two times. Tick it when you have said it. Synthetic voice, not a human recording.",
+      fr: "Section 1, 3 minutes. Touchez « Écouter », puis dites chaque phrase à voix haute deux fois. Cochez quand c'est fait. Voix synthétique (celle de votre appareil), pas un enregistrement humain." },
+    { key: "s2", name: "Écoute · Listening", mins: 4,
+      ins: "Section 2, 4 minutes. Play the recording in the box below, or open it on its site. Listen once, without the text. Then answer the 3 questions. Say your answer aloud before you choose.",
+      fr: "Section 2, 4 minutes. Lancez l'enregistrement dans l'encadré ci-dessous, ou ouvrez-le sur son site. Écoutez une fois, sans le texte. Puis répondez aux 3 questions. Dites votre réponse à voix haute avant de choisir." },
+    { key: "s3", name: "Écho et shadowing · Echo and shadowing", mins: 4,
+      ins: "Section 3, 4 minutes. Human recording only. Play it again with the transcript open (the link in the box). For each line below: 1) Echo: listen, pause, repeat word for word, two times. 2) Shadow: play it again and speak at the same time as the speaker.",
+      fr: "Section 3, 4 minutes. Enregistrement humain uniquement. Relancez l'enregistrement avec la transcription ouverte (le lien dans l'encadré). Pour chaque ligne : 1) Écho : écoutez, mettez sur pause, répétez mot pour mot, deux fois. 2) Shadowing : relancez et parlez en même temps que la personne." },
+    { key: "s4", name: "Dictée · Dictation", mins: 3,
+      ins: "Section 4, 3 minutes. Tap Écouter la phrase, listen (3 times maximum), type the sentence, then tap Vérifier.",
+      fr: "Section 4, 3 minutes. Voix synthétique. Touchez « Écouter la phrase », écoutez (3 fois maximum), écrivez la phrase, puis touchez « Vérifier »." },
+    { key: "s5", name: "Mots en paires · Word pairs", mins: 2,
       ins: "Section 5, 2 minutes. Say both words aloud. Then choose the right answer.",
       fr: "Section 5, 2 minutes. Dites les deux mots à voix haute. Puis choisissez la bonne réponse." },
-    { key: "s6", name: "My mistakes", mins: 2,
+    { key: "s6", name: "Mes erreurs · My mistakes", mins: 2,
       ins: "Section 6, 2 minutes. These come from your own mistakes, recorded by Stephen. Say the full sentence aloud, then choose.",
       fr: "Section 6, 2 minutes. Ces exercices viennent de vos propres erreurs, notées par Stephen. Dites la phrase complète à voix haute, puis choisissez." },
-    { key: "s7", name: "Speaking", mins: 2,
+    { key: "s7", name: "Oral · Speaking", mins: 2,
       ins: "Section 7, 2 minutes. Start the timer. Speak aloud. Then tick the self-check honestly. Writing is optional.",
       fr: "Section 7, 2 minutes. Lancez le minuteur. Parlez à voix haute. Puis cochez l'auto-évaluation honnêtement. L'écriture est facultative." }
   ],
@@ -278,11 +363,69 @@ const DATA = {
       fr: "« Une manifestation » (dans la rue) = a protest. Pour le nom, l'accent est sur la première syllabe.",
       items: [
         { q: "There were ___ in the street against the decision.", opts: ["protests", "manifestations", "protestations"] },
-        { q: "Many vegans join the ___ because of their beliefs.", opts: ["protests", "manifestations", "protestings"] } ] }
+        { q: "Many vegans join the ___ because of their beliefs.", opts: ["protests", "manifestations", "protestings"] } ] },
+
+    byFriday: { label: "by Friday / for Friday", note: "by = no later than. for = the planned date.", fr: "« by » = au plus tard. « for » = prévu pour. The review is scheduled FOR Friday. We need it BY Thursday.",
+      items: [
+        { q: "The review is scheduled ___ Friday.", opts: ["for", "by", "at"] },
+        { q: "We need the sign-off ___ Thursday, no later.", opts: ["by", "for", "until"] } ] },
+    totals: { label: "check the totals", note: "You check figures and totals. 'Control' is for machines and processes.", fr: "On vérifie des chiffres, des totaux, des données : check. « Control » = maîtriser, piloter quelque chose.",
+      items: [
+        { q: "The import is complete, but we haven't ___ the totals yet.", opts: ["checked", "controlled", "chequed"] },
+        { q: "Which is correct?", opts: ["I'll check the figures with the project lead.", "I'll control the figures with the project lead.", "I'll check up the figures with the project lead."] } ] },
+    commitment: { label: "I'll check (not I should check)", note: "I'll = a commitment. I should = maybe, a suggestion.", fr: "« I'll » = je le fais, c'est un engagement. « I should » = je devrais, peut-être.",
+      items: [
+        { q: "You promise to do it. Which sentence?", opts: ["I'll check the figures and update you by four.", "I should check the figures and update you by four.", "I would check the figures and update you by four."] },
+        { q: "Which sentence is only a suggestion?", opts: ["We should check the totals before 4 p.m.", "We'll check the totals before 4 p.m.", "We checked the totals before 4 p.m."] } ] },
+    questionOrder: { label: "Who will we play?", note: "Question: question word + will + subject + verb.", fr: "Question : mot interrogatif + will + sujet + verbe. Who will we play? (jamais « Who we will play? »)",
+      items: [
+        { q: "___ ? (the opposing team)", opts: ["Who will we play?", "Who we will play?", "Who will play we?"] },
+        { q: "___ ? (the place)", opts: ["Where will we play?", "Where we will play?", "Where will play we?"] } ] },
+    feedback: { label: "feedback (no 'a')", note: "feedback is uncountable: give feedback, some feedback.", fr: "« feedback » ne prend pas d'article : give feedback, some feedback. Jamais « a feedback ».",
+      items: [
+        { q: "I'll give you ___ tomorrow at 3 p.m.", opts: ["feedback", "a feedback", "feedbacks"] },
+        { q: "Which is correct?", opts: ["Thanks for your feedback.", "Thanks for your feedbacks.", "Thanks for the feedback what you gave me."] } ] }
   },
   days: [
-    { n: 1, title: "Answer first: your software in one sentence", focus: "Answer first · the three corrections of 3 December",
-      why: "On 3 December Stephen corrected the same three points in your written work: 'it optimises', 'the final stage' and 'changes to make'. Day 1 fixes these three. The recording is the customer call from that lesson, so you learn the daily routine with nothing new to understand.",
+    { n: 1, move: 1, whyFr: "La leçon de ce soir, 28 décembre. Vous avez les cinq blocs de l'activité 7, et Stephen a corrigé vos phrases : « by Friday », « check the totals », « I'll check ». Aujourd'hui, vous les fixez en les disant.",
+      title: "Report a delay and the next check", focus: "on track · can't confirm yet · I'll check and update you by four",
+      why: "Tonight's lesson, 28 December. You have the five blocks from activity 7, and Stephen corrected your own sentences: 'by Friday', 'check the totals', 'I'll check'. Today you fix them by saying them, not by reading them.",
+      phrases: [
+        { en: "We're on track for Friday.", fr: "Nous sommes dans les temps pour vendredi." },
+        { en: "I can't confirm Friday yet.", fr: "Je ne peux pas encore confirmer vendredi." },
+        { en: "The import is complete, but we haven't checked the totals yet.", fr: "L'import est terminé, mais nous n'avons pas encore vérifié les totaux." },
+        { en: "I'll check the figures with the project lead and update you by four.", fr: "Je vérifierai les chiffres avec le chef de projet et je vous tiendrai au courant avant seize heures." },
+        { en: "If the totals don't match, we'll need another check.", fr: "Si les totaux ne correspondent pas, il faudra une autre vérification." },
+        { en: "We expected 98 rows, but there are only 91 in the file.", fr: "Nous attendions 98 lignes, mais il n'y en a que 91 dans le fichier." } ],
+      listen: { rec: "will", focus: "Tonight's recording: the soccer game. Listen once for the situation, then answer. Keep the transcript closed.", qs: [
+        { q: "What day is the game? (Quel jour ?)", opts: ["Next Tuesday", "Next Thursday", "This Friday"] },
+        { q: "Who won't be there? (Qui ne sera pas là ?)", opts: ["Matt", "Mary", "The coach"] },
+        { q: "Where will they play? (Où ?)", opts: ["At the new soccer field by City Café", "At the old field near the office", "At Mary's house"] } ] },
+      shadow: { rec: "will", lines: [
+        { line: "Ligne 1", who: "Man", text: "When's our next soccer game?" },
+        { line: "Ligne 2", who: "Woman", text: "It's next Tuesday." },
+        { line: "Ligne 3", who: "Man", text: "Who will we play?" },
+        { line: "Ligne 4", who: "Woman", text: "We will play Mary's team, the Lions." },
+        { line: "Ligne 5", who: "Man", text: "Will everyone be there?" },
+        { line: "Ligne 6", who: "Woman", text: "Matt won't be there, but everyone else will." },
+        { line: "Ligne 7", who: "Man", text: "Where will we play?" },
+        { line: "Ligne 8", who: "Woman", text: "We'll play at the new soccer field by City Café." } ] },
+      dictation: ["We're on track for Friday.", "I can't confirm Friday yet.", "I'll check the figures with the project lead and update you by four."],
+      pairs: [
+        { a: "for Friday", b: "by Friday", kind: "date prévue / date limite", q: "The review is scheduled ___ Friday.", opts: ["for", "by", "at"] },
+        { a: "by Thursday", b: "for Thursday", kind: "date limite / date prévue", q: "We need the sign-off ___ Thursday.", opts: ["by", "for", "until"] },
+        { a: "I'll check", b: "I should check", kind: "engagement / suggestion", q: "You promise to do it. Which sentence?", opts: ["I'll check the figures and update you by four.", "I should check the figures and update you by four."] },
+        { a: "check the totals", b: "control the totals", kind: "bon mot", q: "Which is correct English?", opts: ["We haven't checked the totals yet.", "We haven't controlled the totals yet.", "We haven't chequed the totals yet."] },
+        { a: "feedback", b: "a feedback", kind: "indénombrable", q: "I'll give you ___ tomorrow at 3 p.m.", opts: ["feedback", "a feedback", "feedbacks"] } ],
+      mistakes: ["byFriday", "totals", "commitment", "questionOrder"],
+      speak: { secs: 60, task: "Situation : le client demande si vendredi est encore possible. L'import est terminé, les totaux ne sont pas vérifiés. Parlez 60 secondes : la réponse d'abord, puis le doute, puis la prochaine étape avec le responsable et l'heure. The client asks whether Friday is still possible. Answer first, then the doubt, then the next step with the owner and the time.",
+        model: "We're on track for Friday. The import is complete, but we haven't checked the totals yet. I'll check the figures with the project lead and update you by four.",
+        checks: ["My first sentence was the answer.", "I gave the doubt: I can't confirm... yet / we haven't checked the totals yet.", "I gave the next step, the owner and the time.", "I said 'by four', not 'until four'."],
+        stretch: "Say the same update in 35 seconds, without reading, and change one detail: the time or the owner." },
+      homework: "Ce soir : dites votre annonce trois fois sans regarder, puis envoyez la séance à Stephen. / Tonight: say your update three times without reading, then send the day to Stephen." },
+
+    { n: 2, move: 1, whyFr: "Les trois corrections du 3 décembre : « it optimises », « the final stage », « changes to make ».", title: "Answer first: your software in one sentence", focus: "Answer first · the three corrections of 3 December",
+      why: "On 3 December Stephen corrected the same three points in your written work: 'it optimises', 'the final stage' and 'changes to make'. Day 2 fixes these three. The recording is the customer call from that lesson, so you learn the daily routine with nothing new to understand.",
       phrases: [
         { en: "The key point is that it optimises production.", fr: "L'essentiel, c'est que ça optimise la production." },
         { en: "First, it takes the constraints into account.", fr: "Premièrement, ça prend les contraintes en compte." },
@@ -312,7 +455,7 @@ const DATA = {
         stretch: "Say the same answer in 40 seconds, with your eyes off the screen." },
       homework: "Tonight: Section 7 again. Say your answer one more time without reading. 1 minute." },
 
-    { n: 2, title: "Your story so far: finished, or still true?", focus: "Past simple or present perfect in your career story",
+    { n: 3, move: 2, whyFr: "Passé simple ou present perfect : ce qui est terminé, ce qui est encore vrai.", title: "Your story so far: finished, or still true?", focus: "Past simple or present perfect in your career story",
       why: "Tense choice in narration is a weak point on your card. In this recording Selina tells her story with both tenses: 'I was in London for a couple of years' is finished, 'I've been back now for almost five months' is still true. You need the same choice for 'I implemented an APS solution' and 'I've worked for one and a half years'.",
       phrases: [
         { en: "I have an engineering degree.", fr: "J'ai un diplôme d'ingénieur." },
@@ -343,8 +486,8 @@ const DATA = {
         stretch: "Say it again in 30 seconds, without reading." },
       homework: "Tonight: Section 3 again. Shadow line 14 with the recording, five times. 2 minutes." },
 
-    { n: 3, title: "Irregular pasts in your project story", focus: "ran into · had · was · sped up · came · left · thought",
-      why: "Irregular pasts are the first weak point on your card, and 'speeded' for 'sped up' and 'has gone' are both on your mistakes list. Day 3 uses the same recording as Day 2. You already know the story, so your ear is free to catch the forms: thought, came, left.",
+    { n: 4, move: 2, whyFr: "Les verbes irréguliers dans le récit de vos projets.", title: "Irregular pasts in your project story", focus: "ran into · had · was · sped up · came · left · thought",
+      why: "Irregular pasts are the first weak point on your card, and 'speeded' for 'sped up' and 'has gone' are both on your mistakes list. Day 4 uses the same recording as Day 3. You already know the story, so your ear is free to catch the forms: thought, came, left.",
       phrases: [
         { en: "We ran into an issue with the data.", fr: "Nous avons rencontré un problème avec les données." },
         { en: "We had many configuration issues.", fr: "Nous avons eu beaucoup de problèmes de configuration." },
@@ -374,7 +517,7 @@ const DATA = {
         stretch: "Add one background action with was + -ing: 'The deadline was coming, so we...'" },
       homework: "This week: 10 minutes of speaking on Tandem or HelloTalk, without 'like'. Tell your first project story from Section 7." },
 
-    { n: 4, title: "Compare two things clearly", focus: "the main similarity is that · whereas · while",
+    { n: 5, move: 2, whyFr: "Comparer deux options : the main similarity is that, whereas, while.", title: "Compare two things clearly", focus: "the main similarity is that · whereas · while",
       why: "Your card asks for clear, structured, concise delivery, and a consulting interview asks you to compare options. Two students compare Mars and Earth with the exact tools: 'the main similarity is that', 'whereas', 'while'. The topic is simple on purpose. You then use the same tools on the ORTEMS modules.",
       phrases: [
         { en: "In ORTEMS, we have three types of modules.", fr: "Dans ORTEMS, nous avons trois types de modules." },
@@ -405,7 +548,7 @@ const DATA = {
         stretch: "Explain 'a machine grouping' in two sentences. Then say: 'Let me put it another way' and explain again." },
       homework: "Tonight: Section 1 again. Say phrases 3 and 4 aloud, three times each. 2 minutes." },
 
-    { n: 5, title: "Options, budget and constraints", focus: "First B2 recording · constraints found late",
+    { n: 6, move: 3, whyFr: "Options, budget, contraintes découvertes tard.", title: "Options, budget and constraints", focus: "First B2 recording · constraints found late",
       why: "This is your first B2 recording. A supplier explains a problem to a client, gives options and talks about budget limits. It is your own job: a client with constraints. 'Take constraints into account' is on your mistakes list, and this call shows what happens when a constraint is found late.",
       phrases: [
         { en: "We're going to have an issue with the logistics or the budget.", fr: "Nous allons avoir un problème avec la logistique ou avec le budget." },
@@ -436,7 +579,7 @@ const DATA = {
         stretch: "Add one option, as Sam does: 'One option is to... It would...'" },
       homework: "Tonight: Section 2 again. Listen to the whole recording one more time with the transcript open. 4 minutes." },
 
-    { n: 6, title: "Recommend one option", focus: "would · one option is · fewer problems",
+    { n: 7, move: 3, whyFr: "Recommander une option : would, one option is, fewer problems.", title: "Recommend one option", focus: "would · one option is · fewer problems",
       why: "On 3 December you answered 'What does your software do for a demanding client?' with the answer first and three points, and Stephen wrote that this structure is in place. Day 6 adds the next step for consulting: recommend one option and say what it would cost. Sam does this in lines 14 to 22 of yesterday's recording.",
       phrases: [
         { en: "One option is to implement the second module.", fr: "Une option est de mettre en place le deuxième module." },
@@ -467,7 +610,7 @@ const DATA = {
         stretch: "The client says no. Give a second option in 20 seconds: 'Would ... be an option? It would cause fewer problems.'" },
       homework: "Tonight: Section 7 again. Record your recommendation on your phone and listen to it one time. 3 minutes." },
 
-    { n: 7, title: "Checkpoint: the customer call, by ear", focus: "Half way · same call as Day 1, harder tasks",
+    { n: 8, move: 3, whyFr: "Point d'étape : le même appel, à l'oreille, sans le texte.", title: "Checkpoint: the customer call, by ear", focus: "Half way · same call as Day 2, harder tasks",
       why: "You are half way. You heard this call in class on 3 December and shadowed it on Day 1. Today you write lines from it by ear and you play the customer for 90 seconds. Compare your rating with Day 1: if the call feels easy now, your ear and your business phrasing have moved.",
       phrases: [
         { en: "I'm calling about the invoice and the payment terms.", fr: "J'appelle au sujet de la facture et des conditions de paiement." },
@@ -498,7 +641,7 @@ const DATA = {
         stretch: "Now be the supplier for 45 seconds: answer the phone, say what you can do, and close the call." },
       homework: "This week: 10 minutes of speaking on Tandem or HelloTalk, without 'like'. Play the customer call from Section 7." },
 
-    { n: 8, title: "Numbers and results", focus: "posted · above forecast · an increase of 11 per cent",
+    { n: 9, move: 3, whyFr: "Chiffres et résultats : posted, above forecast, an increase of 11 per cent.", title: "Numbers and results", focus: "posted · above forecast · an increase of 11 per cent",
       why: "A US tech company reports results every quarter, and a consultant presents numbers to clients. Your card asks for precise vocabulary. The second news item is about a tech company's quarterly results, with the exact words: posted, above forecast, an increase of 11 per cent.",
       phrases: [
         { en: "The company posted quarterly results above forecast.", fr: "L'entreprise a publié des résultats trimestriels supérieurs aux prévisions." },
@@ -529,7 +672,7 @@ const DATA = {
         stretch: "Add one sentence about March: 'Back in March, the CEO issued a profit warning.' Then say why the result is a surprise." },
       homework: "Tonight: Section 3 again. Shadow the second news item with the recording, two times. 3 minutes." },
 
-    { n: 9, title: "Give your reasons", focus: "There are a number of reasons · A key reason for this is",
+    { n: 10, move: 4, whyFr: "Donner vos raisons : there are a number of reasons, a key reason.", title: "Give your reasons", focus: "There are a number of reasons · A key reason for this is",
       why: "Interviewers at consulting firms ask 'why?'. Your structure is answer first, then three points. The third news item does it in a few seconds: a trend, then 'There are a number of reasons', then 'A key reason for this is'. You copy that frame to present the strengths of your software.",
       phrases: [
         { en: "There are a number of reasons for this.", fr: "Il y a plusieurs raisons à cela." },
@@ -538,7 +681,7 @@ const DATA = {
         { en: "First, it helps clients optimise their production.", fr: "Premièrement, il aide les clients à optimiser leur production." },
         { en: "Second, it can be integrated with any type of ERP without a connector.", fr: "Deuxièmement, il peut être intégré à tout type d'ERP sans connecteur." },
         { en: "Third, it creates a realistic schedule from the data.", fr: "Troisièmement, il crée un planning réaliste à partir des données." } ],
-      listen: { rec: "news", focus: "Same recording as Day 8. Today, focus on the third and final item, about cash.", qs: [
+      listen: { rec: "news", focus: "Same recording as Day 9. Today, focus on the third and final item, about cash.", qs: [
         { q: "What is the trend? (item 3, sentence 2)", opts: ["More people use cashless payment", "More people use coins and notes", "More shops are closing"] },
         { q: "What is a key reason? (item 3, sentence 4)", opts: ["People want to carry fewer things when they leave home", "Cash is more expensive to use", "Banks have stopped making notes"] },
         { q: "What have some retailers done? (item 3, sentence 6)", opts: ["They've stopped accepting cash", "They've stopped accepting cards", "They've closed their shops"] } ] },
@@ -560,7 +703,7 @@ const DATA = {
         stretch: "Start with who you are: 'I'm Wassim, a supply chain consultant with around 3 years of experience.' 75 seconds in total, no notes." },
       homework: "Tonight: Section 7 again. Say your three reasons without reading. 1 minute." },
 
-    { n: 10, title: "Tell what happened", focus: "knew · thought · heard · brought · took · won",
+    { n: 11, move: 4, whyFr: "Raconter ce qui s'est passé : knew, thought, heard, brought, took, won.", title: "Tell what happened", focus: "knew · thought · heard · brought · took · won",
       why: "This is the hardest recording so far, and it is all narration: two colleagues tell what happened in a team. In lines 2 to 7 you hear knew, thought, heard, told, took, brought, saw and won. Irregular pasts are the first weak point on your card, so today you catch them by ear at natural speed.",
       phrases: [
         { en: "I brought it up at the meeting.", fr: "J'en ai parlé pendant la réunion." },
@@ -591,8 +734,8 @@ const DATA = {
         stretch: "Add one background action: 'The deadline was coming, so...'" },
       homework: "Tonight: Section 3 again. Echo lines 2, 4 and 6 with the recording. 3 minutes." },
 
-    { n: 11, title: "Shadow the story, then tell yours", focus: "Past simple and was + -ing together",
-      why: "Yesterday you caught the irregular pasts by ear. Today you say them at natural speed with the human voices, because your card asks for a better accent. Then you mix the past simple and 'was + -ing' in your own project story: 'was coming' is on your mistakes list.",
+    { n: 12, move: 4, whyFr: "Mêler passé simple et was + -ing dans votre histoire.", title: "Shadow the story, then tell yours", focus: "Past simple and was + -ing together",
+      why: "Last time you caught the irregular pasts by ear. Today you say them at natural speed with the human voices, because your card asks for a better accent. Then you mix the past simple and 'was + -ing' in your own project story: 'was coming' is on your mistakes list.",
       phrases: [
         { en: "The deadline was coming and there were a lot of changes to make.", fr: "L'échéance approchait et il y avait beaucoup de changements à faire." },
         { en: "While we were working on the modelling, we ran into an issue with the data.", fr: "Pendant que nous travaillions sur la modélisation, nous avons rencontré un problème avec les données." },
@@ -622,8 +765,8 @@ const DATA = {
         stretch: "Give the same answer in 45 seconds." },
       homework: "Tonight: Section 7 again. Record your answer on your phone and check the tenses. 3 minutes." },
 
-    { n: 12, title: "Mock interview: 90 seconds", focus: "Tell me about yourself · everything together",
-      why: "Your goal is a top consulting firm or a US tech company, and the interview starts with 'Tell me about yourself'. Today you put the 11 days together: answer first, three points, correct pasts and precise words, in 90 seconds. Record yourself and send the day to Stephen.",
+    { n: 13, move: 4, whyFr: "Entretien blanc de 90 secondes : tout ensemble.", title: "Mock interview: 90 seconds", focus: "Tell me about yourself · everything together",
+      why: "Your goal is a top consulting firm or a US tech company, and the interview starts with 'Tell me about yourself'. Today you put the 12 days together: answer first, three points, correct pasts and precise words, in 90 seconds. Record yourself and send the day to Stephen.",
       phrases: [
         { en: "I'm Wassim, a supply chain consultant with around 3 years of experience.", fr: "Je suis Wassim, consultant supply chain avec environ 3 ans d'expérience." },
         { en: "I'm working on production planning transformation.", fr: "Je travaille sur la transformation de la planification de production." },
@@ -684,7 +827,7 @@ function newCur(n, extra, stretch, outcome, fromDay) {
   (extra || []).forEach(function (id) { if (DATA.mistakes[id] && ids.indexOf(id) < 0 && ex.length < 4) { ids.push(id); ex.push(id); } });
   var variants = {};
   ids.forEach(function (id) { var m = state.mist[id] || {}; variants[id] = (m.seen || 0) % DATA.mistakes[id].items.length; });
-  return { day: n, ids: ids, extra: ex, stretch: !!stretch, outcome: outcome || "start", fromDay: fromDay || null, done: false, doneDate: null, variants: variants,
+  return { key: n + "|" + dayByN(n).title, day: n, ids: ids, extra: ex, stretch: !!stretch, outcome: outcome || "start", fromDay: fromDay || null, done: false, doneDate: null, variants: variants,
     work: { ratings: {}, said: {}, listen: {}, shadow: {}, dict: {}, pairs: {}, mist: {}, checks: {}, note: "", question: "" } };
 }
 function rollover() {
@@ -733,7 +876,7 @@ function decide(c, t) {
       out.day = worst; out.outcome = "bank";
     }
     if (t.easy >= 5 && t.wrong <= 1) { out.stretch = true; if (out.outcome === "next") out.outcome = "up"; }
-    out.text = out.outcome === "bank" ? "You have finished the 12 days. Ask Stephen for new days. Until then, next is Day " + out.day + ", the day with your most wrong answers."
+    out.text = out.outcome === "bank" ? "You have finished the ' + DATA.days.length + ' days. Ask Stephen for new days. Until then, next is Day " + out.day + ", the day with your most wrong answers."
       : "Next: Day " + out.day + (out.stretch ? ", with the stretch speaking task. Reason: " + t.easy + " sections rated easy and " + t.wrong + " wrong." : ".");
   }
   var base = dayByN(out.day).mistakes;
@@ -837,7 +980,10 @@ function dictMarked(target, typed) {
 function frBlock(inner) { return '<details class="fr" lang="fr"><summary>Aide en français</summary>' + inner + "</details>"; }
 function recCard(id, label) {
   var r = DATA.recordings[id];
-  return '<div class="rec"><small>Real human recording · British Council LearnEnglish · ' + esc(r.level) + '</small><b>' + esc(r.title) + '</b><a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' (new tab)</a><small>No time range exists: play the whole recording on their page.</small></div>';
+  var h = '<div class="rec"><small>Real human recording · ' + esc(r.source || "British Council LearnEnglish") + ' · ' + esc(r.level) + '</small><b>' + esc(r.title) + '</b>';
+  if (r.mp3) h += '<audio controls preload="none" src="' + esc(r.mp3) + '">Your browser cannot play this audio.</audio>';
+  h += '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' (new tab)</a><small>' + (r.mp3 ? "Play it here, or open the page for the full transcript. A human voice, not the synthetic one." : "No time range exists: play the whole recording on their page.") + '</small></div>';
+  return h;
 }
 function mcq(g, k, extraHead) {
   var def = getDef(g, k), a = state.cur.work[g][k], order = shuffle(def.opts.length, g + k + state.cur.day);
@@ -850,46 +996,47 @@ function mcq(g, k, extraHead) {
   h += "</div>";
   if (a) {
     h += '<p class="fb ' + (a.ok ? "good" : "bad") + '">' + (a.ok ? "Correct. " : "Not yet. ") + "Answer: <strong>" + esc(def.opts[0]) + "</strong>" + (def.note ? " " + esc(def.note) : "") + " Say it aloud one more time.</p>";
-    if (def.fr) h += frBlock("<p>" + esc(def.fr) + "</p>");
+    if (def.fr) h += '<p class="ins" lang="fr">' + esc(def.fr) + "</p>";
   }
   return h + "</fieldset></div>";
 }
 function dictItem(i) {
   var d = dayByN(state.cur.day), a = state.cur.work.dict[i], t = d.dictation[i];
-  var h = '<li id="dict-' + i + '"><div class="row"><button type="button" class="btn sm" data-act="speak" data-t="' + esc(t) + '">Play sentence ' + (i + 1) + '</button><span class="who">synthetic voice</span></div>';
-  h += '<label class="lab" for="dict-in-' + i + '">Type sentence ' + (i + 1) + '</label><input type="text" id="dict-in-' + i + '" autocomplete="off" autocapitalize="off" spellcheck="false" data-dict="' + i + '" value="' + esc(a ? a.text : "") + '"' + (a ? " readonly" : "") + ">";
-  if (!a) h += '<div class="row"><button type="button" class="btn sm alt" data-act="dcheck" data-i="' + i + '">Check</button></div>';
+  var h = '<li id="dict-' + i + '"><div class="row"><button type="button" class="btn sm" data-act="speak" data-t="' + esc(t) + '">Écouter la phrase ' + (i + 1) + '</button><span class="who">voix synthétique</span></div>';
+  h += '<label class="lab" for="dict-in-' + i + '">Écrivez la phrase ' + (i + 1) + '</label><input type="text" id="dict-in-' + i + '" autocomplete="off" autocapitalize="off" spellcheck="false" data-dict="' + i + '" value="' + esc(a ? a.text : "") + '"' + (a ? " readonly" : "") + ">";
+  if (!a) h += '<div class="row"><button type="button" class="btn sm alt" data-act="dcheck" data-i="' + i + '">Vérifier</button></div>';
   else h += '<p class="fb ' + (a.ok ? "good" : "bad") + '">' + (a.ok ? "Correct. " : "Not yet. ") + "Sentence: <strong>" + (a.ok ? esc(t) : dictMarked(t, a.text)) + "</strong> Read it aloud two times.</p>";
   return h + "</li>";
 }
 function rateRow(key) {
-  var cur = state.cur.work.ratings[key], h = '<div class="rate" role="group" aria-label="Rate this section"><span>How was it?</span>';
-  ["easy", "right", "hard"].forEach(function (r) { h += '<button type="button" class="btn sm alt" data-act="rate" data-s="' + key + '" data-r="' + r + '" aria-pressed="' + (cur === r ? "true" : "false") + '">' + (r === "right" ? "Just right" : r.charAt(0).toUpperCase() + r.slice(1)) + "</button>"; });
+  var cur = state.cur.work.ratings[key], h = '<div class="rate" role="group" aria-label="Rate this section"><span>C’était comment ?</span>';
+  var LAB = { easy: "Facile", right: "Juste", hard: "Difficile" }; ["easy", "right", "hard"].forEach(function (r) { h += '<button type="button" class="btn sm alt" data-act="rate" data-s="' + key + '" data-r="' + r + '" aria-pressed="' + (cur === r ? "true" : "false") + '">' + LAB[r] + "</button>"; });
   return h + "</div>";
 }
 function secWrap(i, body, frExtra, timeNote) {
   var s = DATA.sections[i];
-  return '<section class="sec" id="' + s.key + '" aria-labelledby="h-' + s.key + '"><header class="sec-h"><span class="num">' + pad(i + 1) + '</span><h3 id="h-' + s.key + '">' + esc(s.name) + '</h3><span class="mins">' + s.mins + " min</span></header><p class=\"ins\">" + esc(s.ins) + (timeNote ? " " + esc(timeNote) : "") + "</p>" + frBlock("<p>" + esc(s.fr) + "</p>" + (frExtra || "")) + body + rateRow(s.key) + "</section>";
+  return '<section class="sec" id="' + s.key + '" aria-labelledby="h-' + s.key + '"><header class="sec-h"><span class="num">' + pad(i + 1) + '</span><h3 id="h-' + s.key + '">' + esc(s.name) + '</h3><span class="mins">' + s.mins + " min</span></header>" + '<p class="ins-fr" lang="fr">' + esc(s.fr) + (timeNote ? " " + esc(timeNote) : "") + "</p>" + '<p class="ins" lang="en">' + esc(s.ins) + "</p>" + (frExtra || "") + body + rateRow(s.key) + "</section>";
 }
 function renderDay() {
   var c = state.cur, d = dayByN(c.day), w = c.work, h = "";
-  h += '<div class="day-h"><p class="eyebrow">Today · ' + esc(new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })) + "</p><h2>Day " + d.n + " of " + DATA.days.length + ": " + esc(d.title) + "</h2><p>" + esc(d.focus) + " · 7 sections · 20 minutes</p></div>";
-  h += '<p class="why"><b>Why this day</b>' + esc(d.why) + "</p>";
+  h += '<div class="day-h"><p class="eyebrow">Aujourd\'hui · ' + esc(new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })) + "</p><h2>Jour " + d.n + " sur " + DATA.days.length + " · " + esc(d.title) + "</h2><p>" + esc(d.focus) + " · 7 sections · 20 minutes</p></div>";
+  var MV = [["Apprendre un bloc", "Learn a block"], ["Échanger une pièce", "Swap one part"], ["Combiner deux blocs", "Combine two blocks"], ["Sans le texte", "Use it freely"]];
+  h += '<ul class="moves" aria-label="Fluency Blocks: the move you train today">' + MV.map(function (m, i) { return '<li class="' + ((d.move || 1) === i + 1 ? "on" : "") + '"><b>0' + (i + 1) + '</b>' + m[0] + '<span class="mv-en">' + m[1] + '</span></li>'; }).join("") + "</ul>";
+  h += '<p class="why"><b>Pourquoi ce jour · Why this day</b>' + (d.whyFr ? esc(d.whyFr) + '<span class="fr-line">' + esc(d.why) + "</span>" : esc(d.why)) + "</p>";
   if (c.outcome === "repeat") h += '<p class="note">You are doing Day ' + d.n + " again. Last time it was hard or had 6 wrong answers or more. Same day, new try.</p>";
-  if (c.outcome === "manual") h += '<p class="note">You chose this day yourself from the list of 12 days.</p>';
-  if (c.outcome === "bank") h += '<p class="note">You have finished the 12 days. Ask Stephen for new days. This is the day with your most wrong answers.</p>';
+  if (c.outcome === "manual") h += '<p class="note">You chose this day yourself from the list of days.</p>';
+  if (c.outcome === "bank") h += '<p class="note">You have finished the ' + DATA.days.length + ' days. Ask Stephen for new days. This is the day with your most wrong answers.</p>';
   if (!storageOK) h += '<p class="note">This browser window cannot save your progress. Download your answers before you close it.</p>';
   /* 1 phrases */
-  var b = '<p class="synth">Synthetic voice (your device). Not a human recording.</p><ol class="phr">', fr = "<ol>";
+  var b = '<p class="synth">Voix synthétique (votre appareil). Pas un enregistrement humain. / Synthetic voice.</p><ol class="phr">';
   d.phrases.forEach(function (p, i) {
-    b += '<li><span class="en">' + (i + 1) + ". " + esc(p.en) + '</span><span class="row"><button type="button" class="btn sm" data-act="speak" data-t="' + esc(p.en) + '">Listen</button><label class="tick" for="said-' + i + '"><input type="checkbox" id="said-' + i + '" data-box="said" data-i="' + i + '"' + (w.said[i] ? " checked" : "") + "> Said two times</label></span></li>";
-    fr += "<li>" + esc(p.fr) + "</li>";
+    b += '<li><span class="en">' + (i + 1) + ". " + esc(p.en) + '</span><span class="fr-line" lang="fr">' + esc(p.fr) + '</span><span class="row"><button type="button" class="btn sm" data-act="speak" data-t="' + esc(p.en) + '">Écouter</button><label class="tick" for="said-' + i + '"><input type="checkbox" id="said-' + i + '" data-box="said" data-i="' + i + '"' + (w.said[i] ? " checked" : "") + "> Dit deux fois</label></span></li>";
   });
-  h += secWrap(0, b + "</ol>", fr + "</ol>");
+  h += secWrap(0, b + "</ol>");
   /* 2 listening */
   b = recCard(d.listen.rec, "Open the recording") + '<p class="ins"><strong>' + esc(d.listen.focus) + "</strong></p>";
   d.listen.qs.forEach(function (q, i) { b += mcq("listen", i); });
-  h += secWrap(1, b, "<p>Les numéros de ligne indiquent où se trouve la réponse dans la transcription, pour vérifier après l'écoute.</p>");
+  h += secWrap(1, b, "<p>Les repères (numéro de ligne ou de conversation) indiquent où se trouve la réponse dans la transcription, pour vérifier après l'écoute.</p>");
   /* 3 shadowing */
   b = recCard(d.shadow.rec, "Open the recording and its transcript") + '<ol class="lines">';
   d.shadow.lines.forEach(function (ln, i) {
@@ -904,7 +1051,7 @@ function renderDay() {
   /* 5 pairs */
   b = "";
   d.pairs.forEach(function (p, i) {
-    b += mcq("pairs", i, '<div class="pairhead"><b>' + esc(p.a) + "</b> and <b>" + esc(p.b) + "</b><span>" + esc(p.kind) + '</span><button type="button" class="btn sm alt" data-act="speak" data-t="' + esc(p.a + ". " + p.b + ".") + '">Listen (synthetic)</button></div>');
+    b += mcq("pairs", i, '<div class="pairhead"><b>' + esc(p.a) + "</b> and <b>" + esc(p.b) + "</b><span>" + esc(p.kind) + '</span><button type="button" class="btn sm alt" data-act="speak" data-t="' + esc(p.a + ". " + p.b + ".") + '">Écouter (synthétique)</button></div>');
   });
   h += secWrap(4, b);
   /* 6 mistakes */
@@ -913,74 +1060,74 @@ function renderDay() {
   h += secWrap(5, b, "", c.extra.length ? "Today you have " + c.extra.length + " extra drill(s): add 1 minute." : "");
   /* 7 speaking */
   var sp = d.speak;
-  b = '<p class="ins"><strong>' + esc(sp.task) + '</strong></p><div class="row"><button type="button" class="btn" data-act="timer" data-secs="' + sp.secs + '" id="timer">Start the ' + sp.secs + '-second timer</button></div>';
-  b += '<p class="ins"><strong>' + (c.stretch ? "Stretch, for today: " : "Stretch, optional: ") + "</strong>" + esc(sp.stretch) + "</p>";
-  b += "<details><summary>Show a model (after you speak)</summary><p>" + esc(sp.model) + "</p></details>";
-  b += '<p class="ins"><strong>Self-check. Tick what is true.</strong></p><ul class="checks">';
+  b = '<p class="ins"><strong>' + esc(sp.task) + '</strong></p><div class="row"><button type="button" class="btn" data-act="timer" data-secs="' + sp.secs + '" id="timer">Lancer le minuteur (' + sp.secs + ' s)</button></div>';
+  b += '<p class="ins"><strong>' + (c.stretch ? "Défi du jour : " : "Défi facultatif : ") + "</strong>" + esc(sp.stretch) + "</p>";
+  b += "<details><summary>Voir un modèle (après avoir parlé)</summary><p>" + esc(sp.model) + "</p></details>";
+  b += '<p class="ins"><strong>Auto-évaluation. Cochez ce qui est vrai.</strong></p><ul class="checks">';
   sp.checks.forEach(function (ch, i) { b += '<li><label class="tick" for="chk-' + i + '"><input type="checkbox" id="chk-' + i + '" data-box="checks" data-i="' + i + '"' + (w.checks[i] ? " checked" : "") + "> " + esc(ch) + "</label></li>"; });
-  b += '</ul><label class="lab" for="note">Optional: write 2 or 3 sentences you said</label><textarea id="note" data-text="note">' + esc(w.note) + '</textarea><label class="lab" for="question">Optional: one question for Stephen</label><input type="text" id="question" data-text="question" value="' + esc(w.question) + '">';
+  b += '</ul><label class="lab" for="note">Facultatif : écrivez 2 ou 3 phrases que vous avez dites</label><textarea id="note" data-text="note">' + esc(w.note) + '</textarea><label class="lab" for="question">Facultatif : une question pour Stephen</label><input type="text" id="question" data-text="question" value="' + esc(w.question) + '">';
   h += secWrap(6, b);
   $("#today").innerHTML = h;
 }
 function renderBar() {
-  var c = state.cur, t = tally(c), h = '<div class="wrap"><strong>Day ' + c.day + '</strong><ol class="ops" aria-label="Today\'s 7 sections">';
+  var c = state.cur, t = tally(c), h = '<div class="wrap"><strong>Jour ' + c.day + '</strong><ol class="ops" aria-label="Today\'s 7 sections">';
   DATA.sections.forEach(function (s, i) { h += '<li style="flex:' + s.mins + ' 1 0"><a href="#' + s.key + '" class="' + (c.work.ratings[s.key] ? "done" : "") + '" aria-label="Section ' + (i + 1) + ", " + esc(s.name) + ", " + s.mins + " minutes" + (c.work.ratings[s.key] ? ", rated" : "") + '">' + (i + 1) + "</a></li>"; });
-  h += '</ol><span class="count">' + t.rated + " of 7 rated · 20 min</span></div>";
+  h += '</ol><span class="count">' + t.rated + " sur 7 notées · 20 min</span></div>";
   $("#bar").innerHTML = h;
 }
 function renderProgress() {
   var total = DATA.days.length, done = {}, c = state.cur;
   state.log.forEach(function (l) { done[l.day] = 1; });
-  var h = '<div class="stats"><div class="stat"><b>' + daysDone() + " / " + total + '</b><span>Days done</span></div><div class="stat"><b>' + streak() + '</b><span>Day streak</span></div><div class="stat"><b>' + fixedCount() + " / " + Object.keys(DATA.mistakes).length + '</b><span>Mistakes fixed</span></div></div><ol class="lane" aria-label="The 12 days">';
+  var h = '<div class="stats"><div class="stat"><b>' + daysDone() + " / " + total + '</b><span>Jours faits</span></div><div class="stat"><b>' + streak() + '</b><span>Jours de suite</span></div><div class="stat"><b>' + fixedCount() + " / " + Object.keys(DATA.mistakes).length + '</b><span>Erreurs corrigées</span></div></div><ol class="lane" aria-label="The days">';
   DATA.days.forEach(function (d) { var cls = (done[d.n] ? "done" : "") + (d.n === c.day ? " now" : ""); h += '<li class="' + cls + '" aria-label="Day ' + d.n + (done[d.n] ? ", done" : "") + (d.n === c.day ? ", today" : "") + '">' + d.n + "</li>"; });
-  h += '</ol><p class="lane-key">Filled = done · orange frame = today · a mistake is fixed when it is right on two different days in a row</p>';
+  h += '</ol><p class="lane-key">Plein = fait · cadre orange = aujourd\'hui · une erreur est corrigée quand elle est juste deux jours différents de suite</p>';
   $("#progress").innerHTML = h;
 }
 function renderFinish() {
   var c = state.cur, t = tally(c), d = dayByN(c.day), h = '<section class="finish" aria-labelledby="fin-h">';
   if (!c.done) {
-    h += '<h3 id="fin-h">Finish Day ' + c.day + "</h3><p>" + (t.rated < 7 ? "Rate all 7 sections first. You have rated " + t.rated + " of 7." : "All 7 sections are rated.") + (t.empty ? " " + t.empty + " answers are empty. Empty answers count as wrong." : "") + '</p><div class="acts noprint"><button type="button" class="btn" data-act="finish"' + (t.rated < 7 ? " disabled" : "") + ">Finish Day " + c.day + '</button><button type="button" class="btn alt" data-act="download">Download all progress (.txt)</button><button type="button" class="btn alt" data-act="print">Print or save as PDF</button></div>';
-    h += '<p>The email button appears when the day is finished. Nothing is sent automatically.</p>';
+    h += '<h3 id="fin-h">Terminer le jour ' + c.day + "</h3><p>" + (t.rated < 7 ? "Notez d'abord les 7 sections. Vous en avez noté " + t.rated + " sur 7." : "Les 7 sections sont notées.") + (t.empty ? " " + t.empty + " réponses sont vides. Une réponse vide compte comme fausse." : "") + '</p><div class="acts noprint"><button type="button" class="btn" data-act="finish"' + (t.rated < 7 ? " disabled" : "") + ">Terminer le jour " + c.day + '</button><button type="button" class="btn alt" data-act="download">Télécharger ma progression (.txt)</button><button type="button" class="btn alt" data-act="print">Imprimer ou PDF</button></div>';
+    h += '<p>Le bouton e-mail apparaît quand le jour est terminé. Rien n’est envoyé automatiquement.</p>';
   } else {
     var last = state.log[state.log.length - 1], nx = state.next;
-    h += '<h3 id="fin-h">Day ' + c.day + " is done. " + (t.total - t.wrong) + " of " + t.total + " right.</h3><p>" + esc(nx ? nx.text : "") + " It opens tomorrow.</p><p><strong>Homework.</strong> " + esc(d.homework) + "</p>";
-    h += '<div class="acts noprint"><button type="button" class="btn" data-act="email">Copy today\'s answers and open an email to Stephen</button><button type="button" class="btn alt" data-act="download">Download all progress (.txt)</button><button type="button" class="btn alt" data-act="print">Print or save as PDF</button><button type="button" class="btn alt" data-act="startnext">Start the next day now</button></div>';
-    h += "<p>Nothing is sent automatically. If your email app does not open, copy the text below and send it to <a href=\"mailto:" + esc(P.teacherEmail) + '">' + esc(P.teacherEmail) + '</a>.</p><label class="lab" for="report-box">Today\'s answers</label><textarea id="report-box" readonly>' + esc(last ? last.report : "") + "</textarea>";
+    h += '<h3 id="fin-h">Jour ' + c.day + " terminé. " + (t.total - t.wrong) + " of " + t.total + " right.</h3><p>" + esc(nx ? nx.text : "") + " Il s’ouvre demain.</p><p><strong>Pour la maison.</strong> " + esc(d.homework) + "</p>";
+    h += '<div class="acts noprint"><button type="button" class="btn" data-act="email">Copier mes réponses et ouvrir un e-mail à Stephen</button><button type="button" class="btn alt" data-act="download">Télécharger ma progression (.txt)</button><button type="button" class="btn alt" data-act="print">Imprimer ou PDF</button><button type="button" class="btn alt" data-act="startnext">Commencer le jour suivant</button></div>';
+    h += "<p>Nothing is sent automatically. If your email app does not open, copy the text below and send it to <a href=\"mailto:" + esc(P.teacherEmail) + '">' + esc(P.teacherEmail) + '</a>.</p><label class="lab" for="report-box">Mes réponses du jour</label><textarea id="report-box" readonly>' + esc(last ? last.report : "") + "</textarea>";
   }
-  h += '<p class="status" id="live" role="status" aria-live="polite"></p><div id="all-wrap" hidden><label class="lab" for="all-box">All progress. If no file appeared, copy this text.</label><textarea id="all-box" readonly></textarea></div></section>';
+  h += '<p class="status" id="live" role="status" aria-live="polite"></p><div id="all-wrap" hidden><label class="lab" for="all-box">Toute ma progression. Si aucun fichier n’apparaît, copiez ce texte.</label><textarea id="all-box" readonly></textarea></div></section>';
   $("#finish").innerHTML = h;
 }
 function renderPanels() {
   var c = state.cur, done = {}, h = "";
   state.log.forEach(function (l) { done[l.day] = (done[l.day] || 0) + 1; });
-  h += '<details class="panel" id="adapt"><summary>How this adapts</summary><ol><li><strong>Repeat.</strong> 3 sections or more rated hard, or 6 wrong answers or more: you do the same day again.</li><li><strong>Extra drill.</strong> If not, you move to the next day. Every mistake you got wrong in Section 6 comes back as an extra drill until it is right on two different days.</li><li><strong>Move up.</strong> 5 sections or more rated easy and 0 or 1 wrong answer: you move to the next day and you do the stretch speaking task.</li></ol>' + frBlock("<p>1. Répétition : 3 sections ou plus notées « hard », ou 6 erreurs ou plus : vous refaites le même jour. 2. Exercice en plus : sinon, vous passez au jour suivant, et chaque erreur de la section 6 revient jusqu'à ce qu'elle soit juste deux jours différents. 3. Niveau supérieur : 5 sections ou plus notées « easy » et 0 ou 1 erreur : jour suivant, avec la version « stretch » de l'oral. Vous pouvez toujours choisir un autre jour dans la liste des 12 jours.</p>") + "<p>The page only counts your taps and your ratings. You can always choose another day in the list below.</p></details>";
-  h += '<details class="panel" id="bank"><summary>All 12 days</summary><ol class="bank">';
+  h += '<details class="panel" id="adapt"><summary>Comment ça s’adapte</summary><ol><li><strong>Repeat.</strong> 3 sections or more rated hard, or 6 wrong answers or more: you do the same day again.</li><li><strong>Extra drill.</strong> If not, you move to the next day. Every mistake you got wrong in Section 6 comes back as an extra drill until it is right on two different days.</li><li><strong>Move up.</strong> 5 sections or more rated easy and 0 or 1 wrong answer: you move to the next day and you do the stretch speaking task.</li></ol>' + frBlock("<p>1. Répétition : 3 sections ou plus notées « hard », ou 6 erreurs ou plus : vous refaites le même jour. 2. Exercice en plus : sinon, vous passez au jour suivant, et chaque erreur de la section 6 revient jusqu'à ce qu'elle soit juste deux jours différents. 3. Niveau supérieur : 5 sections ou plus notées « easy » et 0 ou 1 erreur : jour suivant, avec la version « stretch » de l'oral. Vous pouvez toujours choisir un autre jour dans la liste des 12 jours.</p>") + "<p>The page only counts your taps and your ratings. You can always choose another day in the list below.</p></details>";
+  h += '<details class="panel" id="bank"><summary>Les ' + DATA.days.length + ' jours</summary><ol class="bank">';
   DATA.days.forEach(function (d) {
     var r = DATA.recordings[d.listen.rec];
     h += '<li><span class="t">Day ' + d.n + ": " + esc(d.title) + "</span> " + (d.n === c.day ? '<span class="chip s">today</span>' : done[d.n] ? '<span class="chip g">done' + (done[d.n] > 1 ? " × " + done[d.n] : "") + "</span>" : '<span class="chip">to do</span>') + "<small>" + esc(d.focus) + "</small><small>Recording: " + esc(r.title) + " (" + esc(r.level) + ")</small>" + (d.n === c.day ? "" : '<button type="button" class="btn sm alt noprint" data-act="openday" data-n="' + d.n + '">Open Day ' + d.n + " today</button>") + "</li>";
   });
   h += "</ol></details>";
-  h += '<details class="panel" id="mine"><summary>My 12 recorded mistakes</summary><ul>';
+  h += '<details class="panel" id="mine"><summary>Mes ' + Object.keys(DATA.mistakes).length + ' erreurs enregistrées</summary><ul>';
   Object.keys(DATA.mistakes).forEach(function (id) { var m = state.mist[id]; h += "<li>" + esc(DATA.mistakes[id].label) + " " + (!m ? '<span class="chip">not seen yet</span>' : m.streak >= 2 ? '<span class="chip g">fixed</span>' : m.queued ? '<span class="chip s">to drill again</span>' : '<span class="chip">right 1 day, 1 more to fix</span>') + "</li>"; });
   h += "</ul></details>";
-  h += '<details class="panel" id="recs"><summary>The 6 real recordings</summary><p>Human voices, on the British Council LearnEnglish pages. Each link opens in a new tab. There is no time range: play the whole recording.</p><ul>';
+  h += '<details class="panel" id="recs"><summary>Les ' + Object.keys(DATA.recordings).length + ' enregistrements réels</summary><p>Human voices, from ELLLO and the British Council LearnEnglish pages. Where the audio plays on this page, use the player. Otherwise open the link in a new tab: there is no time range, play the whole recording.</p><ul>';
   Object.keys(DATA.recordings).forEach(function (id) {
     var r = DATA.recordings[id], used = DATA.days.filter(function (d) { return d.listen.rec === id || d.shadow.rec === id; }).map(function (d) { return d.n; });
     h += '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + " (" + esc(r.level) + ")</a> · Days " + used.join(", ") + "</li>";
   });
   h += '</ul><p>Your class cahier of 3 December: <a href="' + esc(P.cahier) + '" target="_blank" rel="noopener noreferrer">Precise Words: Articles, Plurals and Client Calls</a>.</p></details>';
-  h += '<details class="panel noprint" id="voice"><summary>Synthetic voice, speed and reset</summary><p>The synthetic voice is your device\'s voice. It is used only in Sections 1, 4 and 5. Shadowing always uses the human recordings.</p><div class="acts"><button type="button" class="btn sm alt" data-act="voice" data-v="en-GB" aria-pressed="' + (state.voice === "en-GB") + '">British voice</button><button type="button" class="btn sm alt" data-act="voice" data-v="en-US" aria-pressed="' + (state.voice === "en-US") + '">American voice</button><button type="button" class="btn sm alt" data-act="speed" data-v="slow" aria-pressed="' + (!!state.slow) + '">Slow</button><button type="button" class="btn sm alt" data-act="speed" data-v="normal" aria-pressed="' + (!state.slow) + '">Normal speed</button></div><div class="acts"><button type="button" class="btn sm warn" data-act="reset">Erase all my progress on this device</button></div></details>';
-  h += '<details class="panel" id="method"><summary>How we work in class</summary><ul><li>Camera off: to train your ear, as on the phone.</li><li>Camera on: for pronunciation. We see the mouth.</li><li>1 hour = 10 to 15 minutes of free conversation, about 30 minutes of lesson, about 15 minutes of review.</li><li>This page is the work between classes: essential phrases, listening, shadowing, personalised practice, adaptation.</li></ul>' + frBlock("<p>Caméra éteinte : pour entraîner votre oreille, comme au téléphone. Caméra allumée : pour la prononciation, on voit la bouche. 1 heure = 10 à 15 minutes de conversation libre, environ 30 minutes de leçon, environ 15 minutes de révision.</p>") + "</details>";
-  h += '<details class="panel" id="version"><summary>Version and changes</summary><p><strong>Version ' + esc(DATA.version.number) + " · " + esc(DATA.version.date) + "</strong></p><ul>";
+  h += '<details class="panel noprint" id="voice"><summary>Voix, vitesse et remise à zéro</summary><p>The synthetic voice is your device\'s voice. It is used only in Sections 1, 4 and 5. Shadowing always uses the human recordings.</p><div class="acts"><button type="button" class="btn sm alt" data-act="voice" data-v="en-GB" aria-pressed="' + (state.voice === "en-GB") + '">British voice</button><button type="button" class="btn sm alt" data-act="voice" data-v="en-US" aria-pressed="' + (state.voice === "en-US") + '">American voice</button><button type="button" class="btn sm alt" data-act="speed" data-v="slow" aria-pressed="' + (!!state.slow) + '">Slow</button><button type="button" class="btn sm alt" data-act="speed" data-v="normal" aria-pressed="' + (!state.slow) + '">Normal speed</button></div><div class="acts"><button type="button" class="btn sm warn" data-act="reset">Erase all my progress on this device</button></div></details>';
+  h += '<details class="panel" id="fb"><summary>La méthode Fluency Blocks</summary><p>Quatre gestes, toujours dans cet ordre :</p><ol><li><strong>Apprendre un bloc</strong> — une phrase entière, prête à dire. Jour 1 : « We’re on track for Friday. »</li><li><strong>Échanger une pièce</strong> — un mot, un nom, une heure. Jour 1 : « We’re on track for Monday. »</li><li><strong>Combiner deux blocs</strong> — le statut, puis la prochaine vérification.</li><li><strong>Sans le texte</strong> — en situation, quand personne ne vous souffle la phrase.</li></ol><p class="ins" lang="en">Four moves, always in this order: learn a whole block, swap one part, combine two blocks, then use it without the text. The top of each day shows which move you are training.</p><p class="ins" lang="en">Why blocks: you do not translate a sentence word by word, you reuse a whole phrase you already own, and you change only what is different.</p></details>' + '<details class="panel" id="method"><summary>Comment nous travaillons en classe</summary><ul><li>Camera off: to train your ear, as on the phone.</li><li>Camera on: for pronunciation. We see the mouth.</li><li>1 hour = 10 to 15 minutes of free conversation, about 30 minutes of lesson, about 15 minutes of review.</li><li>This page is the work between classes: essential phrases, listening, shadowing, personalised practice, adaptation.</li></ul>' + frBlock("<p>Caméra éteinte : pour entraîner votre oreille, comme au téléphone. Caméra allumée : pour la prononciation, on voit la bouche. 1 heure = 10 à 15 minutes de conversation libre, environ 30 minutes de leçon, environ 15 minutes de révision.</p>") + "</details>";
+  h += '<details class="panel" id="version"><summary>Version et changements</summary><p><strong>Version ' + esc(DATA.version.number) + " · " + esc(DATA.version.date) + "</strong></p><ul>";
   DATA.version.changes.forEach(function (x) { h += "<li>" + esc(x) + "</li>"; });
   h += "</ul></details>";
-  h += '<details class="panel" id="privacy"><summary>Privacy</summary><p>Your answers and notes stay only on this device, in this browser. Nothing is sent anywhere. An email goes to Stephen only if you press the button and send it yourself.</p>' + frBlock("<p>Vos réponses et vos notes restent uniquement sur cet appareil, dans ce navigateur. Rien n'est envoyé. Un e-mail part vers Stephen seulement si vous appuyez sur le bouton et l'envoyez vous-même.</p>") + "</details>";
+  h += '<details class="panel" id="privacy"><summary>Confidentialité</summary><p>Your answers and notes stay only on this device, in this browser. Nothing is sent anywhere. An email goes to Stephen only if you press the button and send it yourself.</p>' + frBlock("<p>Vos réponses et vos notes restent uniquement sur cet appareil, dans ce navigateur. Rien n'est envoyé. Un e-mail part vers Stephen seulement si vous appuyez sur le bouton et l'envoyez vous-même.</p>") + "</details>";
   $("#panels").innerHTML = h;
 }
 function renderHead() {
   $("#goal").textContent = P.goal;
-  $("#meta").innerHTML = "<li>Level: " + esc(P.level) + "</li><li>Focus: " + esc(P.weak) + "</li>";
-  $("#foot").innerHTML = "<p>Fluency Blocks · Stephen J. Blackman · " + esc(P.name) + "'s daily practice, version " + esc(DATA.version.number) + ", " + esc(DATA.version.date) + " · Recordings: British Council LearnEnglish, played on their own pages · Your answers stay on this device.</p>";
+  $("#meta").innerHTML = "<li>Niveau : " + esc(P.level) + "</li><li>Priorit\u00e9 : " + esc(P.weak) + "</li>";
+  $("#foot").innerHTML = "<p>Fluency Blocks · Stephen J. Blackman · " + esc(P.name) + "'s daily practice, version " + esc(DATA.version.number) + ", " + esc(DATA.version.date) + " · Recordings: ELLLO and British Council LearnEnglish · Your answers stay on this device.</p>";
 }
 function renderAll() { rollover(); renderHead(); renderBar(); renderProgress(); renderDay(); renderFinish(); renderPanels(); }
 
@@ -1006,14 +1153,14 @@ function downloadAll() {
   say("Download started. If no file appears, copy the text in the box below.");
 }
 function startTimer(btn) {
-  if (timerId) { clearInterval(timerId); timerId = null; btn.textContent = "Start the " + btn.getAttribute("data-secs") + "-second timer"; return; }
+  if (timerId) { clearInterval(timerId); timerId = null; btn.textContent = "Lancer le minuteur (" + btn.getAttribute("data-secs") + " s)"; return; }
   var left = parseInt(btn.getAttribute("data-secs"), 10);
-  btn.textContent = left + " seconds left. Speak now. (Tap to stop)";
+  btn.textContent = left + " s. Parlez. (Touchez pour arrêter)";
   timerId = setInterval(function () {
     left--; var b = $("#timer");
     if (!b) { clearInterval(timerId); timerId = null; return; }
-    if (left <= 0) { clearInterval(timerId); timerId = null; b.textContent = "Time. Now tick the self-check. (Tap to start again)"; }
-    else b.textContent = left + " seconds left. Speak now. (Tap to stop)";
+    if (left <= 0) { clearInterval(timerId); timerId = null; b.textContent = "Temps écoulé. Cochez l’auto-évaluation. (Touchez pour relancer)"; }
+    else b.textContent = left + " s. Parlez. (Touchez pour arrêter)";
   }, 1000);
 }
 function twoStep(btn, msg) { if (btn.getAttribute("data-armed") === "1") return true; btn.setAttribute("data-armed", "1"); btn.textContent = msg; return false; }
@@ -1081,6 +1228,7 @@ function fresh() { return { v: 2, voice: "en-GB", slow: true, cur: null, next: n
 state = load();
 if (!state || state.v !== 2 || !state.log) state = fresh();
 if (state.cur && !dayByN(state.cur.day)) state.cur = null;
+if (state.cur && state.cur.key !== state.cur.day + "|" + dayByN(state.cur.day).title) { state.cur = null; state.next = null; save(); }
 if ("speechSynthesis" in window) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
 renderAll();
 })();
